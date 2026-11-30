@@ -17,6 +17,8 @@ All notable changes to triib. Versions follow
   triib's edits of a host entity's file keep the settings in it that
   they do not know, as a later avb-endpointd may write.
 
+## [1.5.6] - 2026-11-26
+
 The app and `triib-cli firmware` read an entity's firmware once it has
 restarted on the image, not in the moments after it says it departs,
 so neither says an ESP32 went back to the firmware it had when it kept
