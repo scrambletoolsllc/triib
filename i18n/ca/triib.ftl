@@ -468,8 +468,10 @@ netmap-link-no-gptp = No sincronitzat: gPTP no funciona en el seu enllaç
 netmap-ptp-offset-high = No sincronitzat: { $offset } respecte del grandmaster, més dels 50 µs que permet AVB Lite
 netmap-ptp-no-offset = No sincronitzat: no ha mesurat cap decalatge respecte del grandmaster
 netmap-audio = Àudio
+netmap-video = Vídeo
 netmap-media-clock-streams = Fluxos de rellotge de mitjans
 netmap-audio-streams = Fluxos d’àudio
+netmap-video-streams = Fluxos de vídeo
 netmap-bound = { $count ->
     [one] { $count } vinculat
     [many] { $count } vinculats
@@ -493,6 +495,7 @@ netmap-problems = Problemes
 netmap-help-clock = El rellotge surt del grandmaster i passa per cada commutador fins a cada node de l’arbre. Una línia grisa discontínua és un enllaç on no funciona gPTP. Feu clic en un dispositiu o en el seu fil per inspeccionar-ne el camí del rellotge; feu clic al fons per esborrar la selecció.
 netmap-help-domains = Cada zona és un domini de rellotge. En un domini gPTP, el rellotge baixa del grandmaster a través dels commutadors AVB. En un domini PTP, els dispositius executen AVB Lite i segueixen el grandmaster d’extrem a extrem, sincronitzats dins de 50 µs; una targeta discontínua representa els commutadors que no participen en AVB darrere dels quals alguns han recorregut a AVB Lite. Un dispositiu que no comparteix el domini amb cap altre té una zona pròpia.
 netmap-help-media-clock = Només fluxos de rellotge de mitjans (CRF), dibuixats igual que l’àudio: un fil per a les trames de cada flux en cada enllaç, acolorit segons el talker. Feu clic en un fil per inspeccionar-ne el flux, o en un dispositiu per veure’n els fluxos; feu clic al fons per esborrar la selecció.
+netmap-help-video = Només fluxos de vídeo, dibuixats igual que l’àudio: un fil per a les trames de cada flux en cada enllaç, acolorit segons el talker. Feu clic en un fil per inspeccionar-ne el flux, o en un dispositiu per veure’n els fluxos; feu clic al fons per esborrar la selecció.
 netmap-help-audio = Cada fil representa les trames d’un flux en un enllaç, i entra i surt de cada commutador que travessa. Un flux multicast té un sol fil mentre els camins cap als seus listeners van junts, i es ramifica on se separen; un flux unicast, com els que pot enviar AVB Lite, té un fil propi del talker a cada listener. El color depèn del talker: cada talker té un to, i cadascun dels seus fluxos n’és un matís a totes les branques. Els punts en moviment indiquen que l’àudio circula, fins i tot des d’un talker que envia sense cap listener conegut; una línia vermella fixa és una reserva fallida i una línia grisa fixa és un flux anunciat sense cap listener a punt; totes dues s’aturen on s’atura la reserva. Els dispositius de la columna central es connecten directament al commutador del grandmaster. Feu clic en un fil per inspeccionar-ne el flux, en un fil compartit per veure’n tots els listeners, o en un dispositiu per veure’n els fluxos; feu clic al fons per esborrar la selecció.
 
 ## Connections

@@ -447,8 +447,10 @@ netmap-link-no-gptp = Niet gesynchroniseerd: op de link draait geen gPTP
 netmap-ptp-offset-high = Niet gesynchroniseerd: { $offset } ten opzichte van de grandmaster, meer dan de 50 µs die AVB Lite toestaat
 netmap-ptp-no-offset = Niet gesynchroniseerd: geen offset ten opzichte van de grandmaster gemeten
 netmap-audio = Audio
+netmap-video = Video
 netmap-media-clock-streams = Mediaklokstreams
 netmap-audio-streams = Audiostreams
+netmap-video-streams = Videostreams
 netmap-bound = { $count } gekoppeld
 netmap-flowing = Stroomt
 netmap-advertised-state = Aangekondigd
@@ -467,6 +469,7 @@ netmap-problems = Problemen
 netmap-help-clock = De klok loopt van de grandmaster via elke switch naar elk knooppunt in de boom. Een gestreepte grijze lijn is een link waarop gPTP niet draait. Klik op een apparaat of zijn draad om zijn klokpad te inspecteren; klik op de achtergrond om de selectie op te heffen.
 netmap-help-domains = Elk vak is een klokdomein. In een gPTP-domein loopt de klok van de grandmaster omlaag via de AVB-switches. In een PTP-domein draaien de apparaten AVB Lite en volgen ze hun grandmaster van begin tot eind, gesynchroniseerd binnen 50 µs; een gestreepte kaart staat voor de switches zonder AVB waarachter sommige van hen terugvielen op AVB Lite. Een apparaat dat zijn domein met geen ander deelt, heeft een eigen vak.
 netmap-help-media-clock = Alleen mediaklokstreams (CRF), getekend zoals audio: één draad voor de frames van elke stream op elke link, gekleurd per talker. Klik op een draad om de stream te inspecteren, of op een apparaat om zijn streams te zien; klik op de achtergrond om de selectie op te heffen.
+netmap-help-video = Alleen videostreams, getekend zoals audio: één draad voor de frames van elke stream op elke link, gekleurd per talker. Klik op een draad om de stream te inspecteren, of op een apparaat om zijn streams te zien; klik op de achtergrond om de selectie op te heffen.
 netmap-help-audio = Elke draad staat voor de frames van een stream op een link, en gaat elke switch die hij passeert in en uit. Een multicaststream heeft één draad zolang de paden naar zijn listeners samen lopen, en vertakt waar ze uiteengaan; een unicaststream, zoals AVB Lite die kan sturen, heeft een eigen draad van de talker naar elke listener. De kleur volgt de talker: elke talker heeft een eigen tint, en elk van zijn streams is daar op elke tak een schakering van. Bewegende stippen betekenen dat er audio stroomt, ook van een talker die zonder bekende listener verzendt; een stilstaande rode lijn is een mislukte reservering en een stilstaande grijze lijn is aangekondigd terwijl er geen listener gereed is; beide stoppen waar de reservering stopt. Apparaten in de middelste kolom zijn direct verbonden met de switch van de grandmaster. Klik op een draad om de stream te inspecteren, op een gedeelde draad om al zijn listeners te zien, of op een apparaat om zijn streams te zien; klik op de achtergrond om de selectie op te heffen.
 
 ## Connections

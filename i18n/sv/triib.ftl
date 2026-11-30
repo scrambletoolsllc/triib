@@ -450,8 +450,10 @@ netmap-link-no-gptp = Inte synkroniserad: gPTP körs inte på dess länk
 netmap-ptp-offset-high = Inte synkroniserad: { $offset } från grandmastern, över de 50 µs som AVB Lite tillåter
 netmap-ptp-no-offset = Inte synkroniserad: den har inte mätt någon offset från grandmastern
 netmap-audio = Ljud
+netmap-video = Video
 netmap-media-clock-streams = Mediaklockstreamar
 netmap-audio-streams = Ljudstreamar
+netmap-video-streams = Videostreamar
 netmap-bound = { $count ->
     [one] { $count } bunden
    *[other] { $count } bundna
@@ -473,6 +475,7 @@ netmap-problems = Problem
 netmap-help-clock = Klockan går från grandmastern via varje switch till varje nod i trädet. En streckad grå linje är en länk där gPTP inte körs. Klicka på en enhet eller dess ledning för att inspektera dess klockväg; klicka på bakgrunden för att avmarkera.
 netmap-help-domains = Varje område är en klockdomän. I en gPTP-domän går klockan från grandmastern nedåt via AVB-switcharna. I en PTP-domän kör enheterna AVB Lite och följer sin grandmaster från ände till ände, synkroniserade inom 50 µs; ett streckat kort står för switcharna utan AVB som några av dem föll tillbaka på AVB Lite bakom. En enhet som inte delar sin domän med någon annan har ett eget område.
 netmap-help-media-clock = Endast mediaklockstreamar (CRF), ritade på samma sätt som ljud: en ledning för varje streams ramar på varje länk, färgad efter talker. Klicka på en ledning för att inspektera dess stream, eller på en enhet för att se dess streamar; klicka på bakgrunden för att avmarkera.
+netmap-help-video = Endast videostreamar, ritade på samma sätt som ljud: en ledning för varje streams ramar på varje länk, färgad efter talker. Klicka på en ledning för att inspektera dess stream, eller på en enhet för att se dess streamar; klicka på bakgrunden för att avmarkera.
 netmap-help-audio = Varje ledning är en streams ramar på en länk och går in i och ut ur varje switch den passerar. En multicast-stream har en enda ledning så långt vägarna till dess listeners löper tillsammans, och förgrenar sig där de skiljs åt; en unicast-stream, som AVB Lite kan skicka, har en egen ledning från talkern till varje listener. Färgen följer talkern: varje talker har en egen färgton, och var och en av dess streamar är en nyans av den på varje gren. Rörliga prickar betyder att ljud flödar, även från en talker som skickar utan någon känd listener; en stillastående röd linje är en misslyckad reservering och en stillastående grå linje är annonserad utan att någon listener är redo; båda slutar där reserveringen slutar. Enheter i mittenkolumnen ansluter direkt till grandmasterns switch. Klicka på en ledning för att inspektera dess stream, på en delad ledning för att se alla dess listeners, eller på en enhet för att se dess streamar; klicka på bakgrunden för att avmarkera.
 
 ## Connections

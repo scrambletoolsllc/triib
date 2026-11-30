@@ -424,8 +424,10 @@ netmap-link-no-gptp = 未同步：其链路未运行 gPTP
 netmap-ptp-offset-high = 未同步：相对 Grandmaster 偏移 { $offset }，超出 AVB Lite 允许的 50 µs
 netmap-ptp-no-offset = 未同步：未测得相对 Grandmaster 的偏移
 netmap-audio = 音频
+netmap-video = 视频
 netmap-media-clock-streams = 媒体时钟流
 netmap-audio-streams = 音频流
+netmap-video-streams = 视频流
 netmap-bound = 已绑定 { $count } 个
 netmap-flowing = 传输中
 netmap-advertised-state = 已通告
@@ -441,6 +443,7 @@ netmap-problems = 问题
 netmap-help-clock = 时钟从 Grandmaster 出发，经过每台交换机到达树上的每个节点。灰色虚线表示未运行 gPTP 的链路。点击设备或其连线可检查其时钟路径；点击背景可清除。
 netmap-help-domains = 每个区域是一个时钟域。在 gPTP 域中，时钟从 Grandmaster 经 AVB 交换机向下传递。在 PTP 域中，设备运行 AVB Lite，端到端地跟随其 Grandmaster，偏差在 50 µs 以内即为同步；虚线卡片代表不参与 AVB 的交换机，部分设备在其后方回退到了 AVB Lite。不与其他设备共享域的设备单独占一个区域。
 netmap-help-media-clock = 仅显示媒体时钟（CRF）流，画法与音频相同：每个流在每条链路上的帧画成一条连线，按发送端着色。点击连线可检查其流，点击设备可查看其流；点击背景可清除。
+netmap-help-video = 仅显示视频流，画法与音频相同：每个流在每条链路上的帧画成一条连线，按发送端着色。点击连线可检查其流，点击设备可查看其流；点击背景可清除。
 netmap-help-audio = 每条连线表示一个流在一条链路上的帧，进出它经过的每台交换机。组播流在通往各接收端的路径重合时只有一条连线，路径分开处再分支；单播流（AVB Lite 可以发送）则从发送端到每个接收端各有一条自己的连线。颜色按发送端区分：每个发送端有一种色相，其每个流在每条分支上都是该色相的一种深浅。移动的圆点表示音频正在传输，即使发送端在没有已知接收端的情况下发送也是如此；静止的红线表示预留失败，静止的灰线表示已通告但无就绪的接收端；两者都止于预留停止之处。中间一列的设备直接接入 Grandmaster 所在的交换机。点击连线可检查其流，点击共用连线可查看其所有接收端，点击设备可查看其流；点击背景可清除。
 
 ## Connections

@@ -443,6 +443,8 @@ pub enum NetworkShows {
     Audio,
     /// The bound media clock streams, such as CRF.
     MediaClock,
+    /// The bound video streams, such as H.264 and MJPEG.
+    Video,
 }
 
 impl Settings {

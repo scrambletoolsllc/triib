@@ -460,8 +460,10 @@ netmap-link-no-gptp = No sincronizado: gPTP no funciona en su enlace
 netmap-ptp-offset-high = No sincronizado: { $offset } respecto al grandmaster, por encima de los 50 µs que admite AVB Lite
 netmap-ptp-no-offset = No sincronizado: no ha medido ningún offset respecto al grandmaster
 netmap-audio = Audio
+netmap-video = Vídeo
 netmap-media-clock-streams = Flujos de reloj de medios
 netmap-audio-streams = Flujos de audio
+netmap-video-streams = Flujos de vídeo
 netmap-bound = { $count ->
     [one] { $count } vinculado
     [many] { $count } vinculados
@@ -485,6 +487,7 @@ netmap-problems = Problemas
 netmap-help-clock = El reloj fluye desde el grandmaster, a través de cada switch, hasta todos los nodos del árbol. Una línea gris discontinua es un enlace en el que no funciona gPTP. Haz clic en un dispositivo o en su cable para inspeccionar su ruta del reloj; haz clic en el fondo para quitar la selección.
 netmap-help-domains = Cada zona es un dominio de reloj. En un dominio gPTP, el reloj baja desde el grandmaster a través de los switches AVB. En un dominio PTP, los dispositivos ejecutan AVB Lite y siguen a su grandmaster de extremo a extremo, sincronizados dentro de 50 µs; una tarjeta discontinua representa los switches sin AVB tras los que algunos recurrieron a AVB Lite. Un dispositivo que no comparte su dominio con ningún otro tiene una zona propia.
 netmap-help-media-clock = Solo flujos de reloj de medios (CRF), dibujados igual que los de audio: un cable para las tramas de cada flujo en cada enlace, con el color de su talker. Haz clic en un cable para inspeccionar su flujo, o en un dispositivo para ver sus flujos; haz clic en el fondo para quitar la selección.
+netmap-help-video = Solo flujos de vídeo, dibujados igual que los de audio: un cable para las tramas de cada flujo en cada enlace, con el color de su talker. Haz clic en un cable para inspeccionar su flujo, o en un dispositivo para ver sus flujos; haz clic en el fondo para quitar la selección.
 netmap-help-audio = Cada cable representa las tramas de un flujo en un enlace, y entra y sale de cada switch que atraviesa. Un flujo multicast tiene un solo cable mientras los caminos hacia sus listeners van juntos, y se ramifica donde se separan; un flujo unicast, como los que puede enviar AVB Lite, tiene un cable propio desde el talker hasta cada listener. El color depende del talker: cada talker tiene un tono y cada uno de sus flujos es un matiz de ese tono en todas las ramas. Los puntos en movimiento indican que el audio fluye, incluso desde un talker que envía sin ningún listener conocido; una línea roja fija es una reserva fallida y una línea gris fija es un flujo anunciado sin ningún listener listo; ambas terminan donde termina la reserva. Los dispositivos de la columna central se conectan directamente al switch del grandmaster. Haz clic en un cable para inspeccionar su flujo, en un cable compartido para ver todos sus listeners, o en un dispositivo para ver sus flujos; haz clic en el fondo para quitar la selección.
 
 ## Connections

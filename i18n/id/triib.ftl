@@ -421,8 +421,10 @@ netmap-link-no-gptp = Tidak sinkron: gPTP tidak berjalan di link-nya
 netmap-ptp-offset-high = Tidak sinkron: { $offset } dari grandmaster, melewati 50 µs yang diizinkan AVB Lite
 netmap-ptp-no-offset = Tidak sinkron: belum mengukur offset apa pun dari grandmaster
 netmap-audio = Audio
+netmap-video = Video
 netmap-media-clock-streams = Stream media clock
 netmap-audio-streams = Stream audio
+netmap-video-streams = Stream video
 netmap-bound = { $count } terikat
 netmap-flowing = Mengalir
 netmap-advertised-state = Diumumkan
@@ -438,6 +440,7 @@ netmap-problems = Masalah
 netmap-help-clock = Clock mengalir dari grandmaster melalui setiap switch ke setiap node di pohon. Garis abu-abu putus-putus adalah link yang tidak menjalankan gPTP. Klik perangkat atau kabelnya untuk memeriksa jalur clock-nya; klik latar belakang untuk membatalkan pilihan.
 netmap-help-domains = Setiap area adalah satu domain clock. Di domain gPTP, clock turun dari grandmaster melalui switch AVB. Di domain PTP, perangkat menjalankan AVB Lite dan mengikuti grandmaster-nya dari ujung ke ujung, sinkron dalam 50 µs; kartu bergaris putus-putus mewakili switch yang tidak ikut AVB, yang di belakangnya sebagian perangkat beralih ke AVB Lite. Perangkat yang tidak berbagi domain dengan perangkat lain mendapat area tersendiri.
 netmap-help-media-clock = Hanya stream media clock (CRF), digambar seperti audio: satu kabel untuk frame setiap stream di setiap link, diwarnai menurut talker. Klik kabel untuk memeriksa stream-nya, atau perangkat untuk melihat stream-nya; klik latar belakang untuk membatalkan pilihan.
+netmap-help-video = Hanya stream video, digambar seperti audio: satu kabel untuk frame setiap stream di setiap link, diwarnai menurut talker. Klik kabel untuk memeriksa stream-nya, atau perangkat untuk melihat stream-nya; klik latar belakang untuk membatalkan pilihan.
 netmap-help-audio = Setiap kabel adalah frame satu stream di satu link, yang masuk dan keluar dari setiap switch yang dilintasinya. Stream multicast punya satu kabel selama jalur menuju listener-nya masih berjalan bersama, lalu bercabang di tempat jalur itu berpisah; stream unicast, seperti yang bisa dikirim AVB Lite, punya kabel sendiri dari talker ke setiap listener. Warna menurut talker: setiap talker punya satu rona, dan setiap stream-nya adalah gradasi rona itu di setiap cabang. Titik bergerak berarti audio mengalir, bahkan dari talker yang mengirim tanpa listener yang diketahui; garis merah diam adalah reservasi yang gagal dan garis abu-abu diam adalah stream yang diumumkan tanpa listener siap; keduanya berhenti di tempat reservasi berhenti. Perangkat di kolom tengah terhubung langsung ke switch grandmaster. Klik kabel untuk memeriksa stream-nya, kabel bersama untuk melihat semua listener-nya, atau perangkat untuk melihat stream-nya; klik latar belakang untuk membatalkan pilihan.
 
 ## Connections

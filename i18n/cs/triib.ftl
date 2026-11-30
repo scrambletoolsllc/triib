@@ -461,8 +461,10 @@ netmap-link-no-gptp = Nesynchronizováno: na jeho lince neběží gPTP
 netmap-ptp-offset-high = Nesynchronizováno: { $offset } od grandmasteru, nad 50 µs, které AVB Lite povoluje
 netmap-ptp-no-offset = Nesynchronizováno: nebyla naměřena žádná odchylka od grandmasteru
 netmap-audio = Audio
+netmap-video = Video
 netmap-media-clock-streams = Streamy mediálních hodin
 netmap-audio-streams = Audio streamy
+netmap-video-streams = Video streamy
 netmap-bound = přiřazené: { $count }
 netmap-flowing = Přenáší se
 netmap-advertised-state = Ohlášeno
@@ -483,6 +485,7 @@ netmap-problems = Problémy
 netmap-help-clock = Hodiny vycházejí z grandmasteru přes každý přepínač ke všem uzlům stromu. Přerušovaná šedá čára je linka, na které neběží gPTP. Kliknutím na zařízení nebo jeho vodič otevřete v inspektoru jeho cestu hodin; kliknutím na pozadí výběr zrušíte.
 netmap-help-domains = Každá oblast je doménou hodin. V doméně gPTP hodiny sestupují z grandmasteru přes přepínače AVB. V doméně PTP běží na zařízeních AVB Lite a řídí se svým grandmasterem od konce ke konci, synchronizována v rozmezí 50 µs; přerušovaná karta zastupuje přepínače bez účasti v AVB, za nimiž některá z nich přešla na AVB Lite. Zařízení, které svou doménu nesdílí s žádným jiným, má vlastní oblast.
 netmap-help-media-clock = Pouze streamy mediálních hodin (CRF), kreslené stejně jako audio: jeden vodič pro rámce každého streamu na každé lince, barva podle talkeru. Kliknutím na vodič otevřete jeho stream v inspektoru, kliknutím na zařízení zobrazíte jeho streamy; kliknutím na pozadí výběr zrušíte.
+netmap-help-video = Pouze video streamy, kreslené stejně jako audio: jeden vodič pro rámce každého streamu na každé lince, barva podle talkeru. Kliknutím na vodič otevřete jeho stream v inspektoru, kliknutím na zařízení zobrazíte jeho streamy; kliknutím na pozadí výběr zrušíte.
 netmap-help-audio = Každý vodič představuje rámce jednoho streamu na jedné lince; vstupuje do každého přepínače na své cestě a zase z něj vystupuje. Multicastový stream má jeden vodič, dokud cesty k jeho listenerům vedou společně, a větví se tam, kde se rozcházejí; unicastový stream, jaký umí posílat AVB Lite, má od talkeru ke každému listeneru vlastní vodič. Barva je podle talkeru: každý talker má svůj odstín a každý z jeho streamů je na všech větvích jednou jeho variantou. Pohybující se tečky znamenají, že audio proudí, i od talkeru, který odesílá bez známého listeneru; nehybná červená čára je selhaná rezervace a nehybná šedá je ohlášený stream bez připraveného listeneru; obě končí tam, kde končí rezervace. Zařízení v prostředním sloupci jsou připojena přímo k přepínači grandmasteru. Kliknutím na vodič otevřete jeho stream v inspektoru, kliknutím na sdílený vodič zobrazíte všechny jeho listenery a kliknutím na zařízení jeho streamy; kliknutím na pozadí výběr zrušíte.
 
 ## Connections

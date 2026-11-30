@@ -468,8 +468,10 @@ netmap-link-no-gptp = Non synchronisé : gPTP ne fonctionne pas sur sa liaison
 netmap-ptp-offset-high = Non synchronisé : { $offset } par rapport au grandmaster, au-delà des 50 µs permis par AVB Lite
 netmap-ptp-no-offset = Non synchronisé : aucun décalage mesuré par rapport au grandmaster
 netmap-audio = Audio
+netmap-video = Vidéo
 netmap-media-clock-streams = Flux d’horloge média
 netmap-audio-streams = Flux audio
+netmap-video-streams = Flux vidéo
 netmap-bound = { $count ->
     [one] { $count } lié
     [many] { $count } liés
@@ -493,6 +495,7 @@ netmap-problems = Problèmes
 netmap-help-clock = L’horloge part du grandmaster et passe par chaque commutateur jusqu’à chaque nœud de l’arbre. Une ligne grise discontinue est une liaison sur laquelle gPTP ne fonctionne pas. Cliquez sur un appareil ou sur son fil pour inspecter son chemin d’horloge ; cliquez sur l’arrière-plan pour désélectionner.
 netmap-help-domains = Chaque zone est un domaine d’horloge. Dans un domaine gPTP, l’horloge descend du grandmaster par les commutateurs AVB. Dans un domaine PTP, les appareils exécutent AVB Lite et suivent leur grandmaster de bout en bout, synchronisés à 50 µs près ; une carte en pointillés représente les commutateurs non AVB derrière lesquels certains se sont repliés sur AVB Lite. Un appareil qui ne partage son domaine avec aucun autre occupe une zone à part.
 netmap-help-media-clock = Flux d’horloge média (CRF) uniquement, dessinés comme l’audio : un fil pour les trames de chaque flux sur chaque liaison, coloré selon le talker. Cliquez sur un fil pour inspecter son flux, ou sur un appareil pour voir ses flux ; cliquez sur l’arrière-plan pour désélectionner.
+netmap-help-video = Flux vidéo uniquement, dessinés comme l’audio : un fil pour les trames de chaque flux sur chaque liaison, coloré selon le talker. Cliquez sur un fil pour inspecter son flux, ou sur un appareil pour voir ses flux ; cliquez sur l’arrière-plan pour désélectionner.
 netmap-help-audio = Chaque fil représente les trames d’un flux sur une liaison, et entre dans chaque commutateur traversé puis en ressort. Un flux multicast n’a qu’un fil tant que les chemins vers ses listeners restent communs, et se ramifie là où ils se séparent ; un flux unicast, comme AVB Lite peut en envoyer, a son propre fil du talker jusqu’à chaque listener. La couleur dépend du talker : chaque talker a une teinte, et chacun de ses flux en est une nuance sur chaque branche. Des points en mouvement indiquent que l’audio circule, même depuis un talker qui émet sans listener connu ; une ligne rouge fixe est une réservation en échec et une ligne grise fixe un flux annoncé sans listener prêt ; toutes deux s’arrêtent là où s’arrête la réservation. Les appareils de la colonne centrale sont connectés directement au commutateur du grandmaster. Cliquez sur un fil pour inspecter son flux, sur un fil partagé pour voir tous ses listeners, ou sur un appareil pour voir ses flux ; cliquez sur l’arrière-plan pour désélectionner.
 
 ## Connections

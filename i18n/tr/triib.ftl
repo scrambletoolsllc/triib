@@ -447,8 +447,10 @@ netmap-link-no-gptp = Senkronize değil: linkinde gPTP çalışmıyor
 netmap-ptp-offset-high = Senkronize değil: grandmaster'dan { $offset } sapma, AVB Lite için izin verilen 50 µs sınırının üzerinde
 netmap-ptp-no-offset = Senkronize değil: grandmaster'dan hiçbir sapma ölçmedi
 netmap-audio = Ses
+netmap-video = Video
 netmap-media-clock-streams = Medya saati akışları
 netmap-audio-streams = Ses akışları
+netmap-video-streams = Video akışları
 netmap-bound = { $count } atanmış
 netmap-flowing = Akıyor
 netmap-advertised-state = Duyuruldu
@@ -467,6 +469,7 @@ netmap-problems = Sorunlar
 netmap-help-clock = Saat, grandmaster'dan her köprü üzerinden ağaçtaki her düğüme akar. Kesik gri çizgi, gPTP çalışmayan bir linktir. Saat yolunu incelemek için bir cihaza veya kablosuna tıklayın; seçimi temizlemek için arka plana tıklayın.
 netmap-help-domains = Her bölge bir saat alanıdır. Bir gPTP alanında saat, grandmaster'dan AVB köprüleri üzerinden aşağı iner. Bir PTP alanında cihazlar AVB Lite çalıştırır ve grandmaster'larını uçtan uca izler; 50 µs içinde senkronize sayılır. Kesik çizgili kart, bazı cihazların arkasında AVB Lite'a geçtiği, AVB'ye katılmayan switch'leri temsil eder. Alanını başka hiçbir cihazla paylaşmayan bir cihazın kendi bölgesi vardır.
 netmap-help-media-clock = Yalnızca medya saati (CRF) akışları, ses gibi çizilir: her linkte her akışın çerçeveleri için bir kablo, talker'a göre renklendirilmiş. Akışını incelemek için bir kabloya, akışlarını görmek için bir cihaza tıklayın; seçimi temizlemek için arka plana tıklayın.
+netmap-help-video = Yalnızca video akışları, ses gibi çizilir: her linkte her akışın çerçeveleri için bir kablo, talker'a göre renklendirilmiş. Akışını incelemek için bir kabloya, akışlarını görmek için bir cihaza tıklayın; seçimi temizlemek için arka plana tıklayın.
 netmap-help-audio = Her kablo bir akışın bir linkteki çerçevelerini gösterir; geçtiği her köprüye girer ve oradan çıkar. Multicast bir akışın, listener'larına giden yollar birlikte ilerlediği sürece tek bir kablosu vardır ve yolların ayrıldığı yerde dallanır; AVB Lite'ın gönderebildiği türden unicast bir akışın ise talker'dan her listener'a kendi kablosu vardır. Renk talker'a göredir: her talker'ın bir tonu vardır ve akışlarının her biri her dalda bu tonun bir açık ya da koyu halidir. Hareket eden noktalar, bilinen bir listener'ı olmadan gönderen bir talker'dan bile olsa, sesin aktığını gösterir; duran kırmızı çizgi başarısız bir rezervasyon, duran gri çizgi ise hazır listener'ı olmayan duyurulmuş bir akıştır; ikisi de rezervasyonun durduğu yerde biter. Ortadaki sütundaki cihazlar doğrudan grandmaster'ın köprüsüne bağlanır. Akışını incelemek için bir kabloya, tüm listener'larını görmek için paylaşılan bir kabloya, akışlarını görmek için bir cihaza tıklayın; seçimi temizlemek için arka plana tıklayın.
 
 ## Connections

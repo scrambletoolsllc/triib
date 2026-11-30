@@ -445,8 +445,10 @@ netmap-link-no-gptp = সিঙ্ক নেই: এর link-এ gPTP চলে 
 netmap-ptp-offset-high = সিঙ্ক নেই: Grandmaster থেকে { $offset }, AVB Lite-এর অনুমোদিত 50 µs ছাড়িয়ে
 netmap-ptp-no-offset = সিঙ্ক নেই: এটি Grandmaster থেকে কোনো offset মাপেনি
 netmap-audio = অডিও
+netmap-video = ভিডিও
 netmap-media-clock-streams = Media clock streams
 netmap-audio-streams = অডিও streams
+netmap-video-streams = ভিডিও streams
 netmap-bound = { $count }টি আবদ্ধ
 netmap-flowing = চলছে
 netmap-advertised-state = Advertise করা হয়েছে
@@ -465,6 +467,7 @@ netmap-problems = সমস্যা
 netmap-help-clock = Clock, Grandmaster থেকে প্রতিটি bridge হয়ে tree-র প্রতিটি node-এ যায়। ভাঙা ধূসর রেখা এমন একটি link, যাতে gPTP চলে না। কোনো ডিভাইস বা তার তারে ক্লিক করে তার clock path পরীক্ষা করুন; নির্বাচন মুছতে ফাঁকা জায়গায় ক্লিক করুন।
 netmap-help-domains = প্রতিটি এলাকা একটি clock domain। gPTP domain-এ clock, Grandmaster থেকে AVB bridge-গুলোর মধ্য দিয়ে নিচে যায়। PTP domain-এ ডিভাইসগুলো AVB Lite চালায় এবং শুরু থেকে শেষ পর্যন্ত তাদের Grandmaster-কে অনুসরণ করে, 50 µs-এর মধ্যে থাকলে সিঙ্ক থাকে; ভাঙা রেখার কার্ডটি AVB-তে অংশ না নেওয়া সেই switch-গুলোকে বোঝায়, যেগুলোর পেছনে তাদের কয়েকটি AVB Lite-এ চলে গেছে। যে ডিভাইস অন্য কারও সঙ্গে domain ভাগ করে না, তার নিজস্ব এলাকা থাকে।
 netmap-help-media-clock = শুধু media clock (CRF) streams, অডিওর মতোই আঁকা: প্রতিটি link-এ প্রতিটি stream-এর frames-এর জন্য একটি তার, Talker অনুযায়ী রঙিন। কোনো তারে ক্লিক করে তার stream পরীক্ষা করুন, বা কোনো ডিভাইসে ক্লিক করে তার streams দেখুন; নির্বাচন মুছতে ফাঁকা জায়গায় ক্লিক করুন।
+netmap-help-video = শুধু ভিডিও streams, অডিওর মতোই আঁকা: প্রতিটি link-এ প্রতিটি stream-এর frames-এর জন্য একটি তার, Talker অনুযায়ী রঙিন। কোনো তারে ক্লিক করে তার stream পরীক্ষা করুন, বা কোনো ডিভাইসে ক্লিক করে তার streams দেখুন; নির্বাচন মুছতে ফাঁকা জায়গায় ক্লিক করুন।
 netmap-help-audio = প্রতিটি তার হলো কোনো একটি link-এ একটি stream-এর frames, যা পথের প্রতিটি bridge-এ ঢোকে ও বেরোয়। একটি multicast stream-এর তার ততদূর একটিই থাকে, যতদূর তার Listeners-এর পথ একসঙ্গে চলে, আর যেখানে পথগুলো আলাদা হয়, সেখানে শাখায় ভাগ হয়; একটি unicast stream, যেমনটা AVB Lite পাঠাতে পারে, Talker থেকে প্রতিটি Listener পর্যন্ত নিজস্ব একটি তার পায়। রং Talker অনুযায়ী: প্রতিটি Talker-এর একটি রং, আর তার প্রতিটি stream প্রতিটি শাখায় সেই রঙেরই একটি শেড। চলমান বিন্দু মানে অডিও চলছে, এমনকি এমন Talker থেকেও, যে কোনো জানা Listener ছাড়াই পাঠাচ্ছে; স্থির লাল রেখা মানে ব্যর্থ reservation, আর স্থির ধূসর রেখা মানে advertise করা এমন stream, যার জন্য কোনো Listener প্রস্তুত নেই; দুটোই সেখানে থামে যেখানে reservation থামে। মাঝের কলামের ডিভাইসগুলো সরাসরি Grandmaster-এর bridge-এ যুক্ত। কোনো তারে ক্লিক করে তার stream পরীক্ষা করুন, কোনো শেয়ার করা তারে ক্লিক করে তার সব Listeners দেখুন, বা কোনো ডিভাইসে ক্লিক করে তার streams দেখুন; নির্বাচন মুছতে ফাঁকা জায়গায় ক্লিক করুন।
 
 ## Connections

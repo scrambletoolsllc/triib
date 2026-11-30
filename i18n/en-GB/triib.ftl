@@ -379,8 +379,10 @@ netmap-link-no-gptp = No sync: gPTP does not run on its link
 netmap-ptp-offset-high = No sync: { $offset } from the grandmaster, past the 50 µs AVB Lite allows
 netmap-ptp-no-offset = No sync: it has measured no offset from the grandmaster
 netmap-audio = Audio
+netmap-video = Video
 netmap-media-clock-streams = Media clock streams
 netmap-audio-streams = Audio streams
+netmap-video-streams = Video streams
 netmap-bound = { $count } bound
 netmap-flowing = Flowing
 netmap-advertised-state = Advertised
@@ -399,6 +401,7 @@ netmap-problems = Problems
 netmap-help-clock = The clock flows from the grandmaster through each bridge to every node on the tree. A broken grey line is a link gPTP does not run on. Click a device or its wire to inspect its clock path; click the background to clear.
 netmap-help-domains = Each area is a clock domain. In a gPTP domain the clock passes from the grandmaster down through the AVB bridges. In a PTP domain the devices run AVB Lite and follow their grandmaster end to end, in sync within 50 µs; a dashed card stands for the switches taking no part in AVB that some of them fell back to AVB Lite behind. A device that shares its domain with no other has an area of its own.
 netmap-help-media-clock = Media clock (CRF) streams only, drawn the same way as audio: a wire for each stream's frames on each link, coloured by talker. Click a wire to inspect its stream, or a device to see its streams; click the background to clear.
+netmap-help-video = Video streams only, drawn the same way as audio: a wire for each stream's frames on each link, coloured by talker. Click a wire to inspect its stream, or a device to see its streams; click the background to clear.
 netmap-help-audio = Each wire is a stream's frames on a link, entering and leaving every bridge it crosses. A multicast stream has one wire as far as its listeners' paths run together and branches where they part; a unicast stream, as AVB Lite can send, has a wire of its own from the talker to each listener. Colour is by talker: each talker has a hue, and each of its streams is a shade of it on every branch. Moving dots mean audio is flowing, even from a talker sending with no known listener; a still red line is a failed reservation and a still grey line is advertised with no listener ready; both stop where the reservation stops. Devices in the middle column connect straight to the grandmaster's bridge. Click a wire to inspect its stream, a shared wire to see all its listeners, or a device to see its streams; click the background to clear.
 
 ## Connections

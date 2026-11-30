@@ -430,7 +430,7 @@ fn groups(triib: &Triib, side: Side) -> Vec<Group<'_>> {
                 .filter(|stream| whole || app::stream_matches(model, stream, &search))
                 .filter(|stream| match streams {
                     Streams::All => true,
-                    Streams::Audio => !stream.is_media_clock(),
+                    Streams::Audio => !stream.is_media_clock() && !crate::video::is_video(stream),
                     Streams::Clock => stream.is_media_clock(),
                 })
                 .map(|stream| Stream {

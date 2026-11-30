@@ -447,8 +447,10 @@ netmap-link-no-gptp = Nicht synchronisiert: Auf dem Link läuft kein gPTP
 netmap-ptp-offset-high = Nicht synchronisiert: { $offset } zum Grandmaster, mehr als die 50 µs, die AVB Lite erlaubt
 netmap-ptp-no-offset = Nicht synchronisiert: Hat keinen Offset zum Grandmaster gemessen
 netmap-audio = Audio
+netmap-video = Video
 netmap-media-clock-streams = Media-Clock-Streams
 netmap-audio-streams = Audio-Streams
+netmap-video-streams = Video-Streams
 netmap-bound = { $count } gebunden
 netmap-flowing = Fließt
 netmap-advertised-state = Angekündigt
@@ -467,6 +469,7 @@ netmap-problems = Probleme
 netmap-help-clock = Die Clock läuft vom Grandmaster über jeden Switch zu jedem Knoten im Baum. Eine gestrichelte graue Linie ist ein Link, auf dem kein gPTP läuft. Ein Gerät oder seine Leitung anklicken, um seinen Clock-Pfad zu untersuchen; Hintergrund anklicken, um die Auswahl aufzuheben.
 netmap-help-domains = Jeder Bereich ist eine Clock-Domäne. In einer gPTP-Domäne läuft die Clock vom Grandmaster abwärts über die AVB-Switches. In einer PTP-Domäne nutzen die Geräte AVB Lite und folgen ihrem Grandmaster Ende zu Ende, synchron innerhalb von 50 µs; eine gestrichelte Karte steht für die Switches ohne AVB, hinter denen einige von ihnen auf AVB Lite zurückgefallen sind. Ein Gerät, das seine Domäne mit keinem anderen teilt, hat einen eigenen Bereich.
 netmap-help-media-clock = Nur Media-Clock-Streams (CRF), gezeichnet wie Audio: eine Leitung für die Frames jedes Streams auf jedem Link, gefärbt nach Talker. Eine Leitung anklicken, um ihren Stream zu untersuchen, oder ein Gerät, um seine Streams zu sehen; Hintergrund anklicken, um die Auswahl aufzuheben.
+netmap-help-video = Nur Video-Streams, gezeichnet wie Audio: eine Leitung für die Frames jedes Streams auf jedem Link, gefärbt nach Talker. Eine Leitung anklicken, um ihren Stream zu untersuchen, oder ein Gerät, um seine Streams zu sehen; Hintergrund anklicken, um die Auswahl aufzuheben.
 netmap-help-audio = Jede Leitung steht für die Frames eines Streams auf einem Link und führt in jeden Switch, den er durchläuft, hinein und wieder heraus. Ein Multicast-Stream hat eine einzige Leitung, solange die Pfade zu seinen Listenern gemeinsam verlaufen, und verzweigt sich dort, wo sie sich trennen; ein Unicast-Stream, wie ihn AVB Lite senden kann, hat vom Talker zu jedem Listener eine eigene Leitung. Die Farbe richtet sich nach dem Talker: Jeder Talker hat einen Farbton, und jeder seiner Streams ist auf jedem Zweig eine Schattierung davon. Wandernde Punkte bedeuten, dass Audio fließt, auch von einem Talker, der ohne bekannten Listener sendet; eine stehende rote Linie ist eine fehlgeschlagene Reservierung, eine stehende graue Linie ist angekündigt, aber ohne bereiten Listener; beide enden dort, wo die Reservierung endet. Geräte in der mittleren Spalte sind direkt mit dem Switch des Grandmasters verbunden. Eine Leitung anklicken, um ihren Stream zu untersuchen, eine gemeinsame Leitung, um alle ihre Listener zu sehen, oder ein Gerät, um seine Streams zu sehen; Hintergrund anklicken, um die Auswahl aufzuheben.
 
 ## Connections

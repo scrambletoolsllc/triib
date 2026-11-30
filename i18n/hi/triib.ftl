@@ -445,8 +445,10 @@ netmap-link-no-gptp = सिंक नहीं: इसके link पर gPTP �
 netmap-ptp-offset-high = सिंक नहीं: Grandmaster से { $offset }, AVB Lite की अनुमत 50 µs सीमा से ज़्यादा
 netmap-ptp-no-offset = सिंक नहीं: इसने Grandmaster से कोई offset नहीं मापा है
 netmap-audio = ऑडियो
+netmap-video = वीडियो
 netmap-media-clock-streams = Media clock streams
 netmap-audio-streams = ऑडियो streams
+netmap-video-streams = वीडियो streams
 netmap-bound = { $count } बँधी
 netmap-flowing = चल रही है
 netmap-advertised-state = Advertise हुई
@@ -465,6 +467,7 @@ netmap-problems = समस्याएँ
 netmap-help-clock = Clock, Grandmaster से हर bridge से होकर tree के हर node तक जाती है। टूटी हुई स्लेटी रेखा ऐसा link है जिस पर gPTP नहीं चलता। किसी डिवाइस या उसके तार पर क्लिक करके उसका clock path जाँचें; चुनाव हटाने के लिए खाली जगह पर क्लिक करें।
 netmap-help-domains = हर क्षेत्र एक clock domain है। gPTP domain में clock, Grandmaster से AVB bridges से होकर नीचे जाती है। PTP domain में डिवाइस AVB Lite चलाते हैं और शुरू से अंत तक अपने Grandmaster का अनुसरण करते हैं, 50 µs के भीतर रहने पर सिंक रहते हैं; टूटी रेखा वाला कार्ड AVB में भाग न लेने वाले उन switches को दर्शाता है, जिनके पीछे उनमें से कुछ AVB Lite पर चले गए। जो डिवाइस अपना domain किसी और के साथ साझा नहीं करता, उसका अपना क्षेत्र होता है।
 netmap-help-media-clock = केवल media clock (CRF) streams, ऑडियो की तरह ही बनी हुई: हर link पर हर stream के frames का एक तार, Talker के हिसाब से रंगा हुआ। किसी तार पर क्लिक करके उसकी stream जाँचें, या किसी डिवाइस पर क्लिक करके उसकी streams देखें; चुनाव हटाने के लिए खाली जगह पर क्लिक करें।
+netmap-help-video = केवल वीडियो streams, ऑडियो की तरह ही बनी हुई: हर link पर हर stream के frames का एक तार, Talker के हिसाब से रंगा हुआ। किसी तार पर क्लिक करके उसकी stream जाँचें, या किसी डिवाइस पर क्लिक करके उसकी streams देखें; चुनाव हटाने के लिए खाली जगह पर क्लिक करें।
 netmap-help-audio = हर तार किसी link पर एक stream के frames दिखाता है, जो रास्ते के हर bridge में आता है और उससे निकलता है। किसी multicast stream का तार तब तक एक ही रहता है जब तक उसके Listeners तक के रास्ते साथ चलते हैं, और जहाँ वे अलग होते हैं वहाँ शाखाओं में बँट जाता है; किसी unicast stream का, जैसी AVB Lite भेज सकता है, Talker से हर Listener तक अपना अलग तार होता है। रंग Talker के हिसाब से है: हर Talker का एक रंग है, और उसकी हर stream हर शाखा पर उसी रंग की एक छटा है। चलते बिंदुओं का मतलब है कि ऑडियो चल रहा है, तब भी जब Talker बिना किसी ज्ञात Listener के भेज रहा हो; रुकी हुई लाल रेखा विफल reservation है, और रुकी हुई स्लेटी रेखा advertise हुई ऐसी stream है जिसके लिए कोई Listener तैयार नहीं; दोनों वहीं रुकती हैं जहाँ reservation रुकता है। बीच वाले कॉलम के डिवाइस सीधे Grandmaster के bridge से जुड़े हैं। किसी तार पर क्लिक करके उसकी stream जाँचें, किसी साझा तार पर क्लिक करके उसके सभी Listeners देखें, या किसी डिवाइस पर क्लिक करके उसकी streams देखें; चुनाव हटाने के लिए खाली जगह पर क्लिक करें।
 
 ## Connections

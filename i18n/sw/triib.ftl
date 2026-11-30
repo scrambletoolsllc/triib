@@ -445,8 +445,10 @@ netmap-link-no-gptp = Haijasawazishwa: gPTP haiendeshwi kwenye kiungo chake
 netmap-ptp-offset-high = Haijasawazishwa: { $offset } kutoka kwa grandmaster, zaidi ya 50 µs ambazo AVB Lite inaruhusu
 netmap-ptp-no-offset = Haijasawazishwa: haijapima offset yoyote kutoka kwa grandmaster
 netmap-audio = Sauti
+netmap-video = Video
 netmap-media-clock-streams = Mitiririko ya saa ya media
 netmap-audio-streams = Mitiririko ya sauti
+netmap-video-streams = Mitiririko ya video
 netmap-bound = { $count } imeambatishwa
 netmap-flowing = Inatiririka
 netmap-advertised-state = Imetangazwa
@@ -465,6 +467,7 @@ netmap-problems = Matatizo
 netmap-help-clock = Saa inatiririka kutoka kwa grandmaster kupitia kila swichi hadi kila nodi kwenye mti. Mstari wa kijivu uliokatikakatika ni kiungo kisichoendesha gPTP. Bofya kifaa au waya wake ili kukagua njia yake ya saa; bofya mandharinyuma ili kufuta uteuzi.
 netmap-help-domains = Kila eneo ni kikoa cha saa. Katika kikoa cha gPTP, saa inashuka kutoka kwa grandmaster kupitia swichi za AVB. Katika kikoa cha PTP, vifaa vinaendesha AVB Lite na kumfuata grandmaster wao kutoka mwanzo hadi mwisho, vikiwa vimesawazishwa ndani ya 50 µs; kadi yenye mistari iliyokatikakatika inawakilisha swichi zisizoshiriki katika AVB ambazo nyuma yake baadhi ya vifaa vilirudi kwenye AVB Lite. Kifaa kisichoshiriki kikoa chake na kingine chochote kina eneo lake chenyewe.
 netmap-help-media-clock = Mitiririko ya saa ya media (CRF) pekee, imechorwa kama ya sauti: waya mmoja kwa fremu za kila mtiririko kwenye kila kiungo, rangi kulingana na talker. Bofya waya ili kukagua mtiririko wake, au kifaa ili kuona mitiririko yake; bofya mandharinyuma ili kufuta uteuzi.
+netmap-help-video = Mitiririko ya video pekee, imechorwa kama ya sauti: waya mmoja kwa fremu za kila mtiririko kwenye kila kiungo, rangi kulingana na talker. Bofya waya ili kukagua mtiririko wake, au kifaa ili kuona mitiririko yake; bofya mandharinyuma ili kufuta uteuzi.
 netmap-help-audio = Kila waya unawakilisha fremu za mtiririko mmoja kwenye kiungo kimoja, na unaingia na kutoka katika kila swichi unayopita. Mtiririko wa multicast una waya mmoja maadamu njia za kuelekea kwa listener zake zinakwenda pamoja, na unagawanyika kuwa matawi pale zinapoachana; mtiririko wa unicast, kama ule ambao AVB Lite inaweza kutuma, una waya wake kutoka kwa talker hadi kila listener. Rangi ni kulingana na talker: kila talker ina rangi yake, na kila mtiririko wake ni kivuli cha rangi hiyo kwenye kila tawi. Vitone vinavyosogea vinamaanisha sauti inatiririka, hata kutoka kwa talker inayotuma bila listener inayojulikana; mstari mwekundu uliotulia ni uhifadhi ulioshindwa na mstari wa kijivu uliotulia ni mtiririko uliotangazwa bila listener iliyo tayari; yote mawili yanaishia pale uhifadhi unapoishia. Vifaa vilivyo kwenye safu ya katikati vimeunganishwa moja kwa moja na swichi ya grandmaster. Bofya waya ili kukagua mtiririko wake, waya wa pamoja ili kuona listener zake zote, au kifaa ili kuona mitiririko yake; bofya mandharinyuma ili kufuta uteuzi.
 
 ## Connections

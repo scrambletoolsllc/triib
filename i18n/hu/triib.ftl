@@ -447,8 +447,10 @@ netmap-link-no-gptp = Nincs szinkronban: a linkjén nem fut gPTP
 netmap-ptp-offset-high = Nincs szinkronban: { $offset } eltérés a grandmastertől, több az AVB Lite által megengedett 50 µs-nál
 netmap-ptp-no-offset = Nincs szinkronban: nem mért eltérést a grandmastertől
 netmap-audio = Audio
+netmap-video = Videó
 netmap-media-clock-streams = Médiaórajel-streamek
 netmap-audio-streams = Audiostreamek
+netmap-video-streams = Videostreamek
 netmap-bound = { $count } hozzárendelt
 netmap-flowing = Áramlik
 netmap-advertised-state = Meghirdetve
@@ -467,6 +469,7 @@ netmap-problems = Problémák
 netmap-help-clock = Az órajel a grandmastertől minden hídon át eljut a fa minden csomópontjához. A szaggatott szürke vonal olyan link, amelyen nem fut gPTP. Kattintson egy eszközre vagy a vezetékére az órajelútja vizsgálatához; a háttérre kattintva megszüntetheti a kijelölést.
 netmap-help-domains = Minden terület egy órajel-tartomány. A gPTP-tartományban az órajel a grandmastertől lefelé halad az AVB-hidakon át. A PTP-tartományban az eszközök AVB Lite-ot futtatnak, és végponttól végpontig követik a grandmasterüket, 50 µs-on belül szinkronban; a szaggatott kártya azokat az AVB-ben részt nem vevő switcheket jelöli, amelyek mögött néhányuk AVB Lite-ra állt vissza. Az az eszköz, amely senkivel sem osztozik a tartományán, saját területet kap.
 netmap-help-media-clock = Csak a médiaórajel-streamek (CRF), az audióval azonos módon rajzolva: minden stream kereteinek minden linken egy-egy vezeték, talkerenként színezve. Kattintson egy vezetékre a streamje vizsgálatához, vagy egy eszközre a streamjei megtekintéséhez; a háttérre kattintva megszüntetheti a kijelölést.
+netmap-help-video = Csak a videostreamek, az audióval azonos módon rajzolva: minden stream kereteinek minden linken egy-egy vezeték, talkerenként színezve. Kattintson egy vezetékre a streamje vizsgálatához, vagy egy eszközre a streamjei megtekintéséhez; a háttérre kattintva megszüntetheti a kijelölést.
 netmap-help-audio = Minden vezeték egy stream kereteit jelöli egy linken, és belép minden hídba, amelyen áthalad, majd kilép belőle. Egy multicast streamnek egyetlen vezetéke van addig, amíg a listenereihez vezető utak együtt futnak, és ott ágazik el, ahol szétválnak; egy unicast streamnek, amilyet az AVB Lite küldhet, saját vezetéke van a talkertől minden listenerig. A szín a talkert jelöli: minden talkernek saját színárnyalata van, és minden streamje ennek egy változata minden ágon. A mozgó pontok azt jelzik, hogy áramlik az audio, akkor is, ha a talker ismert listener nélkül küld; az álló piros vonal sikertelen foglalást, az álló szürke vonal pedig olyan meghirdetett streamet jelöl, amelyhez nincs kész listener; mindkettő ott ér véget, ahol a foglalás. A középső oszlop eszközei közvetlenül a grandmaster hídjához csatlakoznak. Kattintson egy vezetékre a streamje vizsgálatához, egy közös vezetékre az összes listenere megtekintéséhez, vagy egy eszközre a streamjei megtekintéséhez; a háttérre kattintva megszüntetheti a kijelölést.
 
 ## Connections

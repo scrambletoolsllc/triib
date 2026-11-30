@@ -424,8 +424,10 @@ netmap-link-no-gptp = Chưa đồng bộ: gPTP không chạy trên liên kết c
 netmap-ptp-offset-high = Chưa đồng bộ: lệch { $offset } so với Grandmaster, vượt mức 50 µs mà AVB Lite cho phép
 netmap-ptp-no-offset = Chưa đồng bộ: nó chưa đo được độ lệch nào so với Grandmaster
 netmap-audio = Âm thanh
+netmap-video = Video
 netmap-media-clock-streams = Luồng đồng hồ media
 netmap-audio-streams = Luồng âm thanh
+netmap-video-streams = Luồng video
 netmap-bound = { $count } đã gán
 netmap-flowing = Đang truyền
 netmap-advertised-state = Đã quảng bá
@@ -441,6 +443,7 @@ netmap-problems = Sự cố
 netmap-help-clock = Đồng hồ đi từ Grandmaster qua từng switch tới mọi nút trên cây. Đường xám đứt nét là liên kết không chạy gPTP. Nhấp vào một thiết bị hoặc dây của nó để kiểm tra đường đi đồng hồ; nhấp vào nền để bỏ chọn.
 netmap-help-domains = Mỗi khu vực là một miền đồng hồ. Trong miền gPTP, đồng hồ đi từ Grandmaster xuống qua các switch AVB. Trong miền PTP, các thiết bị chạy AVB Lite và theo Grandmaster của chúng từ đầu đến cuối, đồng bộ trong phạm vi 50 µs; thẻ viền đứt nét đại diện cho các switch không tham gia AVB mà phía sau đó một số thiết bị đã chuyển sang AVB Lite. Thiết bị không dùng chung miền với thiết bị nào khác có khu vực riêng.
 netmap-help-media-clock = Chỉ các luồng đồng hồ media (CRF), vẽ giống như âm thanh: một dây cho các khung của mỗi luồng trên mỗi liên kết, tô màu theo Talker. Nhấp vào một dây để kiểm tra luồng của nó, hoặc vào một thiết bị để xem các luồng của thiết bị đó; nhấp vào nền để bỏ chọn.
+netmap-help-video = Chỉ các luồng video, vẽ giống như âm thanh: một dây cho các khung của mỗi luồng trên mỗi liên kết, tô màu theo Talker. Nhấp vào một dây để kiểm tra luồng của nó, hoặc vào một thiết bị để xem các luồng của thiết bị đó; nhấp vào nền để bỏ chọn.
 netmap-help-audio = Mỗi dây là các khung của một luồng trên một liên kết, đi vào và ra khỏi mọi switch mà nó đi qua. Một luồng multicast chỉ có một dây chừng nào đường đi tới các Listener của nó còn chung nhau, và rẽ nhánh ở nơi chúng tách ra; một luồng unicast, loại mà AVB Lite có thể gửi, có dây riêng từ Talker tới từng Listener. Màu theo Talker: mỗi Talker có một sắc màu, và mỗi luồng của nó là một sắc độ của màu đó trên mọi nhánh. Chấm chuyển động nghĩa là âm thanh đang truyền, kể cả từ một Talker đang gửi mà không có Listener nào đã biết; đường đỏ đứng yên là đặt trước thất bại, còn đường xám đứng yên là đã quảng bá nhưng chưa có Listener sẵn sàng; cả hai dừng ở nơi đặt trước dừng lại. Thiết bị ở cột giữa nối thẳng vào switch của Grandmaster. Nhấp vào một dây để kiểm tra luồng của nó, vào một dây dùng chung để xem tất cả Listener của nó, hoặc vào một thiết bị để xem các luồng của thiết bị đó; nhấp vào nền để bỏ chọn.
 
 ## Connections

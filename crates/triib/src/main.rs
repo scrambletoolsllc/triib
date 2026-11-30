@@ -45,6 +45,7 @@ mod title_bar_macos;
 mod tools;
 mod topology;
 mod vendor;
+mod video;
 mod view;
 mod wireless_view;
 

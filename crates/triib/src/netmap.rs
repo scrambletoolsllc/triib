@@ -159,6 +159,7 @@ struct Stream {
     talker_name: String,
     listener_name: String,
     media_clock: bool,
+    video: bool,
     /// Sent to a multicast address, not to the listener's own.
     multicast: bool,
     status: Status,
@@ -190,6 +191,17 @@ impl Stream {
             self.output,
             if self.multicast { None } else { self.input },
         )
+    }
+}
+
+/// Whether the map showing `shows` draws the stream: audio leaves out
+/// media clocks and video, which have maps of their own.
+fn shown(shows: NetworkShows, stream: &Stream) -> bool {
+    match shows {
+        NetworkShows::Clock => false,
+        NetworkShows::Audio => !stream.media_clock && !stream.video,
+        NetworkShows::MediaClock => stream.media_clock,
+        NetworkShows::Video => stream.video,
     }
 }
 
@@ -226,7 +238,7 @@ impl Drawn {
             NetworkShows::Clock => Vec::new(),
             _ => streams(triib, &topology)
                 .into_iter()
-                .filter(|stream| stream.media_clock == (shows == NetworkShows::MediaClock))
+                .filter(|stream| shown(shows, stream))
                 .collect(),
         };
         let paints = paints(
@@ -263,6 +275,7 @@ impl Drawn {
                 NetworkShows::Clock => fl!("netmap-help-clock"),
                 NetworkShows::Audio => fl!("netmap-help-audio"),
                 NetworkShows::MediaClock => fl!("netmap-help-media-clock"),
+                NetworkShows::Video => fl!("netmap-help-video"),
             },
         )
     }
@@ -382,23 +395,47 @@ fn header<'a>(
     // The widths of what the row holds, to tell whether what is brought
     // forward fits beside it.
     let mut used: Vec<f32> = Vec::new();
-    let choice = |glyph: Icon, label: String, value: NetworkShows| {
-        button::with_icon(Kind::Filled, glyph, label)
-            .size(Size::ExtraSmall)
-            .selected(shows == value)
-            .on_press(Message::NetworkShows(value))
-    };
+    let room = width - 2.0 * VIEW_MARGIN;
     // The same whether this computer's entities run gPTP, AVB Lite or
     // nothing.
-    let labels = [fl!("netmap-sync"), fl!("netmap-audio"), "CRF".to_owned()];
-    // The group's buttons, and the gaps between them.
-    used.push(labels.iter().map(|label| labelled(label)).sum::<f32>() + 2.0 * 2.0);
-    let [clock, audio, crf] = labels;
-    let choices = component::connected(vec![
-        choice(Icon::Schedule, clock, NetworkShows::Clock),
-        choice(Icon::GraphicEq, audio, NetworkShows::Audio),
-        choice(Icon::Timer, crf, NetworkShows::MediaClock),
-    ]);
+    let choices = [
+        (Icon::Schedule, fl!("netmap-sync"), NetworkShows::Clock),
+        (Icon::GraphicEq, fl!("netmap-audio"), NetworkShows::Audio),
+        (Icon::Videocam, fl!("netmap-video"), NetworkShows::Video),
+        (Icon::Timer, "CRF".to_owned(), NetworkShows::MediaClock),
+    ];
+    // The group's buttons and the gaps between them: labelled where they
+    // leave room for the help's toggle, else their icons alone, each
+    // named in its tooltip.
+    let gaps = (choices.len() - 1) as f32 * 2.0;
+    let labelled_width = choices
+        .iter()
+        .map(|(_, label, _)| labelled(label))
+        .sum::<f32>()
+        + gaps;
+    let roomy = labelled_width + 12.0 + 40.0 <= room;
+    used.push(if roomy {
+        labelled_width
+    } else {
+        choices.len() as f32 * Size::ExtraSmall.height() + gaps
+    });
+    let choices = component::connected_with_tips(
+        choices
+            .into_iter()
+            .map(|(glyph, label, value)| {
+                let choice = if roomy {
+                    button::with_icon(Kind::Filled, glyph, label.clone())
+                } else {
+                    button::icon_button(glyph).kind(Kind::Filled)
+                };
+                let choice = choice
+                    .size(Size::ExtraSmall)
+                    .selected(shows == value)
+                    .on_press(Message::NetworkShows(value));
+                (choice, (!roomy).then(|| label.into()))
+            })
+            .collect(),
+    );
     let focused = focus.map(|focus| {
         let what = match focus {
             Focus::Stream(..) => streams
@@ -427,7 +464,6 @@ fn header<'a>(
     // button.
     used.push(0.0);
     used.push(40.0);
-    let room = width - 2.0 * VIEW_MARGIN;
     // Whether the row has room for one more of `across` pixels, and the gap
     // before it.
     let fits = |used: &[f32], across: f32| {
@@ -992,6 +1028,7 @@ fn streams(triib: &Triib, topology: &Topology) -> Vec<Stream> {
                 talker_name: triib.entity_name(talker),
                 listener_name: fl!("netmap-no-listener"),
                 media_clock: output.is_media_clock(),
+                video: crate::video::is_video(&output),
                 multicast: multicast(
                     model.stream_info(DescriptorType::STREAM_OUTPUT, output.index),
                 )
@@ -1103,6 +1140,7 @@ fn bound_streams(
                 talker_name: triib.entity_name_of(talker_id),
                 listener_name,
                 media_clock: input.is_media_clock(),
+                video: crate::video::is_video(&input),
                 // As the listener has it, else as the talker sends it.
                 multicast: multicast(info)
                     .or_else(|| {
@@ -2101,25 +2139,29 @@ fn stream_overview(shows: NetworkShows, streams: &[Stream], paints: &[Paint]) ->
         .filter(|(stream, _)| stream.input.is_none())
         .map(|(stream, &paint)| stream_item(stream, paint))
         .collect();
-    let media_clock = shows == NetworkShows::MediaClock;
+    let (kicker, title, state_icon) = match shows {
+        NetworkShows::MediaClock => (
+            "CRF".to_owned(),
+            fl!("netmap-media-clock-streams"),
+            Icon::Timer,
+        ),
+        NetworkShows::Video => (
+            fl!("netmap-video"),
+            fl!("netmap-video-streams"),
+            Icon::Videocam,
+        ),
+        NetworkShows::Clock | NetworkShows::Audio => (
+            fl!("netmap-audio"),
+            fl!("netmap-audio-streams"),
+            Icon::GraphicEq,
+        ),
+    };
     Page {
-        kicker: if media_clock {
-            "CRF".to_owned()
-        } else {
-            fl!("netmap-audio")
-        },
-        title: if media_clock {
-            fl!("netmap-media-clock-streams")
-        } else {
-            fl!("netmap-audio-streams")
-        },
+        kicker,
+        title,
         swatch: None,
         state: fl!("netmap-bound", count = bound().count()),
-        state_icon: if media_clock {
-            Icon::Timer
-        } else {
-            Icon::GraphicEq
-        },
+        state_icon,
         state_filled: false,
         state_paint: Paint::Soft,
         facts: vec![
@@ -2190,10 +2232,7 @@ impl EntityStreams {
         let shows = triib.settings.network_shows;
         let shown: Vec<Stream> = streams
             .into_iter()
-            .filter(|stream| {
-                shows != NetworkShows::Clock
-                    && stream.media_clock == (shows == NetworkShows::MediaClock)
-            })
+            .filter(|stream| shown(shows, stream))
             .collect();
         let paints = paints(
             &shown
@@ -2513,6 +2552,7 @@ mod tests {
                 talker_name: names[talker as usize - 1].to_owned(),
                 listener_name: names[listener as usize - 1].to_owned(),
                 media_clock: false,
+                video: false,
                 multicast: true,
                 status,
                 reason: match status {
@@ -2699,6 +2739,71 @@ mod tests {
             assert_eq!(stream.status, Status::Flowing);
             assert_eq!(stream.focus(), Focus::Output(esp, stream.output));
             assert_eq!(stream.route.hops, talker_leg(&topology, esp).hops);
+        }
+    }
+
+    /// A stream output sending video, as a camera's MJPEG, shows on the
+    /// video map alone, not with the audio.
+    #[test]
+    fn video_streams_have_a_map_of_their_own() {
+        use atdecc::stream_format::StreamFormat;
+
+        let mjpeg = StreamFormat(0x0302_0080_0001_f087);
+        let (entities, mut models) = crate::view::tests::bench();
+        let esp = crate::view::tests::WIRED_ESP;
+        let camera = crate::view::tests::reread(
+            &entities,
+            &models,
+            esp,
+            |descriptors| {
+                let output = descriptors
+                    .get_mut(&(DescriptorType::STREAM_OUTPUT.0, 0))
+                    .unwrap();
+                output[74..82].copy_from_slice(&mjpeg.0.to_be_bytes());
+                let offset = usize::from(u16::from_be_bytes([output[82], output[83]]));
+                let count = usize::from(u16::from_be_bytes([output[84], output[85]]));
+                for place in 0..count {
+                    let at = offset + 8 * place;
+                    output[at..at + 8].copy_from_slice(&mjpeg.0.to_be_bytes());
+                }
+            },
+            &[],
+            &[],
+            true,
+        );
+        let output = camera
+            .streams(false)
+            .find(|output| output.index == 0)
+            .unwrap();
+        assert_eq!(output.current_format, mjpeg);
+        assert!(crate::video::is_video(&output));
+        models.insert(esp, camera);
+        let interface = avb_net::Interface {
+            name: "enp6s0".to_owned(),
+            mac: avb_net::MacAddress([0x9c, 0x6b, 0x00, 0x30, 0x9a, 0x2b]),
+            up: true,
+            speed: None,
+            physical: true,
+            wireless: false,
+            hardware_clock: None,
+        };
+        let mut triib = Triib::sample(
+            crate::settings::Settings::default(),
+            interface,
+            entities,
+            models,
+        );
+        let drawn = |triib: &Triib| {
+            Drawn::of(triib)
+                .streams
+                .iter()
+                .any(|stream| stream.key() == (esp, 0))
+        };
+        triib.settings.network_shows = NetworkShows::Video;
+        assert!(drawn(&triib), "on the video map");
+        for shows in [NetworkShows::Audio, NetworkShows::MediaClock] {
+            triib.settings.network_shows = shows;
+            assert!(!drawn(&triib), "not on the {shows:?} map");
         }
     }
 

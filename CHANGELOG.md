@@ -5,6 +5,13 @@ All notable changes to triib. Versions follow
 
 ## [Unreleased]
 
+### Added
+
+- The network view draws video streams, such as a camera's H.264 and
+  MJPEG, on a Video map of their own beside Sync, Audio and CRF, and
+  the Audio map and the matrix's Audio streams leave them out. Where
+  the labels leave no room, the map's choices show their icons alone.
+
 ### Changed
 
 - The Linux packages carry avb-endpointd 0.3.6. Its avb-link@ can set

@@ -2079,7 +2079,9 @@ impl Triib {
 fn network_tab(shows: NetworkShows) -> InspectorTab {
     match shows {
         NetworkShows::Clock => InspectorTab::Diagnostics,
-        NetworkShows::Audio | NetworkShows::MediaClock => InspectorTab::Streams,
+        NetworkShows::Audio | NetworkShows::MediaClock | NetworkShows::Video => {
+            InspectorTab::Streams
+        }
     }
 }
 

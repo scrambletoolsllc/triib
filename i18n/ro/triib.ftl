@@ -468,8 +468,10 @@ netmap-link-no-gptp = Nesincronizat: gPTP nu rulează pe legătura sa
 netmap-ptp-offset-high = Nesincronizat: { $offset } față de grandmaster, peste limita de 50 µs permisă de AVB Lite
 netmap-ptp-no-offset = Nesincronizat: nu a măsurat niciun decalaj față de grandmaster
 netmap-audio = Audio
+netmap-video = Video
 netmap-media-clock-streams = Fluxuri de ceas media
 netmap-audio-streams = Fluxuri audio
+netmap-video-streams = Fluxuri video
 netmap-bound = { $count ->
     [one] { $count } asociat
     [few] { $count } asociate
@@ -493,6 +495,7 @@ netmap-problems = Probleme
 netmap-help-clock = Ceasul pornește de la grandmaster și trece prin fiecare switch până la fiecare nod din arbore. O linie gri întreruptă este o legătură pe care nu rulează gPTP. Dă clic pe un dispozitiv sau pe firul lui pentru a-i inspecta calea ceasului; dă clic pe fundal pentru a anula selecția.
 netmap-help-domains = Fiecare zonă este un domeniu de ceas. Într-un domeniu gPTP, ceasul coboară de la grandmaster prin switch-urile AVB. Într-un domeniu PTP, dispozitivele rulează AVB Lite și își urmează grandmasterul cap la cap, sincronizate în limita a 50 µs; un card cu contur întrerupt reprezintă switch-urile fără AVB în spatele cărora unele dintre ele au recurs la AVB Lite. Un dispozitiv care nu își împarte domeniul cu niciun altul are o zonă proprie.
 netmap-help-media-clock = Doar fluxuri de ceas media (CRF), desenate la fel ca audio: un fir pentru cadrele fiecărui flux pe fiecare legătură, colorat după talker. Dă clic pe un fir pentru a-i inspecta fluxul sau pe un dispozitiv pentru a-i vedea fluxurile; dă clic pe fundal pentru a anula selecția.
+netmap-help-video = Doar fluxuri video, desenate la fel ca audio: un fir pentru cadrele fiecărui flux pe fiecare legătură, colorat după talker. Dă clic pe un fir pentru a-i inspecta fluxul sau pe un dispozitiv pentru a-i vedea fluxurile; dă clic pe fundal pentru a anula selecția.
 netmap-help-audio = Fiecare fir reprezintă cadrele unui flux pe o legătură, intrând și ieșind din fiecare switch pe care îl traversează. Un flux multicast are un singur fir cât timp căile spre listenerele lui merg împreună și se ramifică acolo unde se despart; un flux unicast, de felul celor pe care le poate trimite AVB Lite, are un fir propriu de la talker la fiecare listener. Culoarea depinde de talker: fiecare talker are o nuanță, iar fiecare dintre fluxurile lui este un ton al ei pe fiecare ramură. Punctele în mișcare arată că audio circulă, chiar și de la un talker care trimite fără niciun listener cunoscut; o linie roșie fixă este o rezervare eșuată, iar o linie gri fixă este un flux anunțat fără niciun listener pregătit; ambele se opresc acolo unde se oprește rezervarea. Dispozitivele din coloana din mijloc se conectează direct la switch-ul grandmasterului. Dă clic pe un fir pentru a-i inspecta fluxul, pe un fir comun pentru a-i vedea toate listenerele sau pe un dispozitiv pentru a-i vedea fluxurile; dă clic pe fundal pentru a anula selecția.
 
 ## Connections

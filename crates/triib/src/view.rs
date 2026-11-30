@@ -4177,7 +4177,7 @@ pub(crate) mod tests {
         for (view, title, narrow) in [
             (View::Matrix, "Connections", 400.0),
             (View::Entities, "Entities", 160.0),
-            (View::Network, "Network", 400.0),
+            (View::Network, "Network", 300.0),
         ] {
             let mut triib = logging(view, false);
             triib.settings.log = false;

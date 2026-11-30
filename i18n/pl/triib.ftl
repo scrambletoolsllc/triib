@@ -461,8 +461,10 @@ netmap-link-no-gptp = Brak synchronizacji: na jego łączu nie działa gPTP
 netmap-ptp-offset-high = Brak synchronizacji: { $offset } od grandmastera, powyżej 50 µs dopuszczanych przez AVB Lite
 netmap-ptp-no-offset = Brak synchronizacji: nie zmierzono przesunięcia względem grandmastera
 netmap-audio = Audio
+netmap-video = Wideo
 netmap-media-clock-streams = Strumienie zegara mediów
 netmap-audio-streams = Strumienie audio
+netmap-video-streams = Strumienie wideo
 netmap-bound = powiązane: { $count }
 netmap-flowing = Przesyłany
 netmap-advertised-state = Ogłoszono
@@ -483,6 +485,7 @@ netmap-problems = Problemy
 netmap-help-clock = Zegar płynie od grandmastera przez każdy przełącznik do każdego węzła drzewa. Przerywana szara linia to łącze, na którym nie działa gPTP. Kliknij urządzenie lub jego przewód, aby otworzyć jego ścieżkę zegara w inspektorze; kliknij tło, aby wyczyścić zaznaczenie.
 netmap-help-domains = Każdy obszar to domena zegara. W domenie gPTP zegar płynie od grandmastera w dół przez przełączniki AVB. W domenie PTP urządzenia działają w AVB Lite i podążają za swoim grandmasterem od końca do końca, zsynchronizowane w granicach 50 µs; przerywana karta oznacza przełączniki niebiorące udziału w AVB, za którymi część z nich przeszła na AVB Lite. Urządzenie, które nie dzieli swojej domeny z żadnym innym, ma własny obszar.
 netmap-help-media-clock = Tylko strumienie zegara mediów (CRF), rysowane tak samo jak audio: jeden przewód dla ramek każdego strumienia na każdym łączu, kolor według talkera. Kliknij przewód, aby otworzyć jego strumień w inspektorze, lub urządzenie, aby zobaczyć jego strumienie; kliknij tło, aby wyczyścić zaznaczenie.
+netmap-help-video = Tylko strumienie wideo, rysowane tak samo jak audio: jeden przewód dla ramek każdego strumienia na każdym łączu, kolor według talkera. Kliknij przewód, aby otworzyć jego strumień w inspektorze, lub urządzenie, aby zobaczyć jego strumienie; kliknij tło, aby wyczyścić zaznaczenie.
 netmap-help-audio = Każdy przewód to ramki jednego strumienia na jednym łączu; wchodzi on do każdego przełącznika na swojej drodze i z niego wychodzi. Strumień multicast ma jeden przewód, dopóki ścieżki do jego listenerów biegną razem, i rozgałęzia się tam, gdzie się rozchodzą; strumień unicast, jaki potrafi wysyłać AVB Lite, ma własny przewód od talkera do każdego listenera. Kolor zależy od talkera: każdy talker ma swój odcień, a każdy jego strumień jest wariantem tego odcienia na każdej gałęzi. Poruszające się kropki oznaczają, że audio płynie, nawet od talkera, który wysyła bez znanego listenera; nieruchoma czerwona linia to nieudana rezerwacja, a nieruchoma szara to strumień ogłoszony bez gotowego listenera; obie kończą się tam, gdzie kończy się rezerwacja. Urządzenia w środkowej kolumnie łączą się bezpośrednio z przełącznikiem grandmastera. Kliknij przewód, aby otworzyć jego strumień w inspektorze, przewód współdzielony, aby zobaczyć wszystkich jego listenerów, lub urządzenie, aby zobaczyć jego strumienie; kliknij tło, aby wyczyścić zaznaczenie.
 
 ## Connections

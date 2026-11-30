@@ -421,8 +421,10 @@ netmap-link-no-gptp = Tidak disegerakkan: gPTP tidak berjalan pada pautannya
 netmap-ptp-offset-high = Tidak disegerakkan: { $offset } dari grandmaster, melebihi 50 µs yang dibenarkan AVB Lite
 netmap-ptp-no-offset = Tidak disegerakkan: ia belum mengukur sebarang ofset dari grandmaster
 netmap-audio = Audio
+netmap-video = Video
 netmap-media-clock-streams = Strim jam media
 netmap-audio-streams = Strim audio
+netmap-video-streams = Strim video
 netmap-bound = { $count } terikat
 netmap-flowing = Mengalir
 netmap-advertised-state = Diumumkan
@@ -438,6 +440,7 @@ netmap-problems = Masalah
 netmap-help-clock = Jam mengalir dari grandmaster melalui setiap suis ke setiap nod dalam pepohon. Garis kelabu putus-putus ialah pautan yang tidak menjalankan gPTP. Klik peranti atau wayarnya untuk memeriksa laluan jamnya; klik latar belakang untuk mengosongkan pilihan.
 netmap-help-domains = Setiap kawasan ialah satu domain jam. Dalam domain gPTP, jam turun dari grandmaster melalui suis AVB. Dalam domain PTP, peranti menjalankan AVB Lite dan mengikuti grandmaster-nya dari hujung ke hujung, segerak dalam 50 µs; kad bergaris putus-putus mewakili suis yang tidak mengambil bahagian dalam AVB, yang di belakangnya sebahagian peranti beralih kepada AVB Lite. Peranti yang tidak berkongsi domainnya dengan peranti lain mempunyai kawasan tersendiri.
 netmap-help-media-clock = Strim jam media (CRF) sahaja, dilukis sama seperti audio: satu wayar bagi bingkai setiap strim pada setiap pautan, diwarnakan mengikut talker. Klik wayar untuk memeriksa strimnya, atau peranti untuk melihat strimnya; klik latar belakang untuk mengosongkan pilihan.
+netmap-help-video = Strim video sahaja, dilukis sama seperti audio: satu wayar bagi bingkai setiap strim pada setiap pautan, diwarnakan mengikut talker. Klik wayar untuk memeriksa strimnya, atau peranti untuk melihat strimnya; klik latar belakang untuk mengosongkan pilihan.
 netmap-help-audio = Setiap wayar ialah bingkai satu strim pada satu pautan, yang masuk dan keluar dari setiap suis yang dilaluinya. Strim multicast mempunyai satu wayar selagi laluan ke listenernya bergerak bersama, dan bercabang di tempat laluan itu berpisah; strim unicast, seperti yang boleh dihantar oleh AVB Lite, mempunyai wayarnya sendiri dari talker ke setiap listener. Warna mengikut talker: setiap talker mempunyai satu rona, dan setiap strimnya ialah ton rona itu pada setiap cabang. Titik bergerak bermaksud audio sedang mengalir, walaupun daripada talker yang menghantar tanpa listener yang diketahui; garis merah pegun ialah tempahan yang gagal dan garis kelabu pegun ialah strim yang diumumkan tanpa listener sedia; kedua-duanya berhenti di tempat tempahan berhenti. Peranti di lajur tengah bersambung terus ke suis grandmaster. Klik wayar untuk memeriksa strimnya, wayar kongsi untuk melihat semua listenernya, atau peranti untuk melihat strimnya; klik latar belakang untuk mengosongkan pilihan.
 
 ## Connections
