@@ -11,10 +11,12 @@ All notable changes to triib. Versions follow
   MJPEG, on a Video map of their own beside Sync, Audio and CRF, and
   the Audio map and the matrix's Audio streams leave them out. Where
   the labels leave no room, the map's choices show their icons alone.
+- Video stream formats are named, such as MJPEG 1920×1080 progressive
+  and H.264, where triib showed only their numbers.
 
 ### Changed
 
-- The Linux packages carry avb-endpointd 0.3.6. Its avb-link@ can set
+- The Linux packages carry avb-endpointd 0.4.0. Its avb-link@ can set
   an AVB port's interrupt moderation, off by default: where
   /etc/avb-link/INTERFACE.conf sets `RX_USECS`, the port's rx-usecs is
   set to it, `RX_USECS=0` for none, and without the file nothing about
