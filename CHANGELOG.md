@@ -14,6 +14,11 @@ All notable changes to triib. Versions follow
 - Video stream formats are named, such as MJPEG 1920×1080 progressive
   and H.264, where triib showed only their numbers.
 
+### Fixed
+
+- The Streams tab leaves an entity's audio channel mappings out of a
+  video stream's details, as it does for a media clock stream's.
+
 ### Changed
 
 - The Linux packages carry avb-endpointd 0.4.0. Its avb-link@ can set

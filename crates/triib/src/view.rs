@@ -1480,9 +1480,9 @@ fn stream_sections<'a>(
     if let Some(stream) = picked {
         items.extend(stream_details(triib, entity_id, model, stream, &on_map));
     }
-    // A media clock stream carries no channels, so the audio's mappings
-    // are not its.
-    if !picked.is_some_and(StreamDescriptor::is_media_clock) {
+    // A media clock or video stream carries no audio channels, so the
+    // audio's mappings are not its.
+    if !picked.is_some_and(|stream| stream.is_media_clock() || crate::video::is_video(stream)) {
         items.extend(mapping_view::mapping_details(triib, entity_id, model));
     }
     // Where it bridges others, as an access point does, in the network
@@ -2748,6 +2748,35 @@ pub(crate) mod tests {
     /// stream input port answering GET_AUDIO_MAP with `mappings` (stream
     /// channel, cluster channel) and its stream inputs bound as `bound`
     /// says (input, talker, output) and flowing.
+    /// The wired ESP32's model as a camera's: its stream output 0 sends
+    /// MJPEG at 1920×1080, progressive, and can send nothing else.
+    pub(crate) fn camera(
+        entities: &BTreeMap<EntityId, DiscoveredEntity>,
+        models: &BTreeMap<EntityId, EntityModel>,
+    ) -> EntityModel {
+        let mjpeg = StreamFormat(0x0302_0080_0001_f087);
+        reread(
+            entities,
+            models,
+            WIRED_ESP,
+            |descriptors| {
+                let output = descriptors
+                    .get_mut(&(DescriptorType::STREAM_OUTPUT.0, 0))
+                    .unwrap();
+                output[74..82].copy_from_slice(&mjpeg.0.to_be_bytes());
+                let offset = usize::from(u16::from_be_bytes([output[82], output[83]]));
+                let count = usize::from(u16::from_be_bytes([output[84], output[85]]));
+                for place in 0..count {
+                    let at = offset + 8 * place;
+                    output[at..at + 8].copy_from_slice(&mjpeg.0.to_be_bytes());
+                }
+            },
+            &[],
+            &[],
+            true,
+        )
+    }
+
     pub(crate) fn reread(
         entities: &BTreeMap<EntityId, DiscoveredEntity>,
         models: &BTreeMap<EntityId, EntityModel>,
@@ -4810,6 +4839,44 @@ pub(crate) mod tests {
         triib.stream_selected = Some((MAC_MINI, true, audio));
         assert!(simulate(&triib, size).find("Channel mappings").is_ok());
         triib.stream_selected = Some((MAC_MINI, true, clock));
+        assert!(simulate(&triib, size).find("Channel mappings").is_err());
+    }
+
+    /// A video stream carries no audio channels either, so picking a
+    /// camera's video output leaves its channel mappings out.
+    #[test]
+    fn a_video_stream_shows_no_channel_mappings() {
+        let (entities, mut models) = bench();
+        let camera = camera(&entities, &models);
+        let audio = camera
+            .streams(false)
+            .chain(camera.streams(true))
+            .find(|stream| !crate::video::is_video(stream) && !stream.is_media_clock())
+            .map(|stream| (stream.is_input(), stream.index))
+            .expect("an audio stream beside the video");
+        models.insert(WIRED_ESP, camera);
+        let interface = Interface {
+            name: "enp6s0".to_owned(),
+            mac: MacAddress(HOST_MAC),
+            up: true,
+            speed: Some(1000),
+            physical: true,
+            wireless: false,
+            hardware_clock: Some(0),
+        };
+        let settings = Settings {
+            interface: Some(interface.name.clone()),
+            view: View::Entities,
+            inspector: true,
+            ..Settings::default()
+        };
+        let mut triib = Triib::sample(settings, interface, entities, models);
+        triib.selected = Some(WIRED_ESP);
+        triib.inspector_tab = InspectorTab::Streams;
+        let size = Size::new(1280.0, 1600.0);
+        triib.stream_selected = Some((WIRED_ESP, audio.0, audio.1));
+        assert!(simulate(&triib, size).find("Channel mappings").is_ok());
+        triib.stream_selected = Some((WIRED_ESP, false, 0));
         assert!(simulate(&triib, size).find("Channel mappings").is_err());
     }
 

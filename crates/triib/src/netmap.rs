@@ -2751,26 +2751,7 @@ mod tests {
         let mjpeg = StreamFormat(0x0302_0080_0001_f087);
         let (entities, mut models) = crate::view::tests::bench();
         let esp = crate::view::tests::WIRED_ESP;
-        let camera = crate::view::tests::reread(
-            &entities,
-            &models,
-            esp,
-            |descriptors| {
-                let output = descriptors
-                    .get_mut(&(DescriptorType::STREAM_OUTPUT.0, 0))
-                    .unwrap();
-                output[74..82].copy_from_slice(&mjpeg.0.to_be_bytes());
-                let offset = usize::from(u16::from_be_bytes([output[82], output[83]]));
-                let count = usize::from(u16::from_be_bytes([output[84], output[85]]));
-                for place in 0..count {
-                    let at = offset + 8 * place;
-                    output[at..at + 8].copy_from_slice(&mjpeg.0.to_be_bytes());
-                }
-            },
-            &[],
-            &[],
-            true,
-        );
+        let camera = crate::view::tests::camera(&entities, &models);
         let output = camera
             .streams(false)
             .find(|output| output.index == 0)
