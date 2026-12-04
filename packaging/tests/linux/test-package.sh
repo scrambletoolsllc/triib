@@ -5,21 +5,31 @@
 # regular user, the window under a headless Wayland compositor, and what
 # removing it leaves behind. run.sh beside it starts the container.
 #
-#   test-package.sh PACKAGE [PREVIOUS [PREVIOUS_GPTPD]]
+#   test-package.sh PACKAGE [PREVIOUS [OWN...]]
 #
 # PACKAGE is a .deb, .rpm or Arch package. PREVIOUS, an older package of
-# the same kind, goes in first, so PACKAGE upgrades it; PREVIOUS_GPTPD,
-# gptpd's own package from that release, goes in beside it, for PACKAGE,
-# which carries gptpd, to replace.
+# the same kind, or - for none, goes in first, so PACKAGE upgrades it.
+# OWN, gptpd's or avb-endpointd's own packages, as another app's users
+# have them, go in next, for PACKAGE, which carries both, to replace.
 # TRIIB_TEST_EMULATED=1, for an architecture running under QEMU, leaves
 # out raw Ethernet and the window. TRIIB_TEST_SHOTS names a directory for
-# a screenshot of the window.
+# a screenshot of the window. TRIIB_TEST_RASPIOS names the Debian suite
+# whose Raspberry Pi archive goes in first, making Raspberry Pi OS of
+# Debian, where the Pi's versions of packages replace Debian's.
 set -euo pipefail
 
-usage="usage: test-package.sh PACKAGE [PREVIOUS [PREVIOUS_GPTPD]]"
+usage="usage: test-package.sh PACKAGE [PREVIOUS [OWN...]]"
 package=$(readlink -f "${1:?$usage}")
-previous=${2:+$(readlink -f "$2")}
-previous_gptpd=${3:+$(readlink -f "$3")}
+previous=
+[ "${2:--}" = - ] || previous=$(readlink -f "$2")
+own=()
+for file in "${@:3}"; do
+    own+=("$(readlink -f "$file")")
+done
+raspios=${TRIIB_TEST_RASPIOS:-}
+# The key the Raspberry Pi archive is signed with, as Raspberry Pi OS's
+# raspberrypi-archive-keyring carries it.
+raspios_key=CF8A1AF502A2AA2D763BAE7E82B129927FA3303E
 emulated=${TRIIB_TEST_EMULATED:-}
 shots=${TRIIB_TEST_SHOTS:-}
 id=run.triib
@@ -43,9 +53,9 @@ esac
 # dependency left out of a package shows.
 install_package() {
     case $kind in
-    deb) apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confold "$1" ;;
-    rpm) dnf install -y --setopt=install_weak_deps=False "$1" ;;
-    arch) pacman -U --noconfirm "$1" ;;
+    deb) apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confold "$@" ;;
+    rpm) dnf install -y --setopt=install_weak_deps=False "$@" ;;
+    arch) pacman -U --noconfirm "$@" ;;
     esac
 }
 add_tools() {
@@ -76,6 +86,27 @@ package_version() {
     arch) pacman -Qp "$1" | cut -d' ' -f2 ;;
     esac
 }
+package_name() {
+    case $kind in
+    deb) dpkg-deb -f "$1" Package ;;
+    rpm) rpm -qp --qf '%{NAME}' "$1" ;;
+    arch) pacman -Qp "$1" | cut -d' ' -f1 ;;
+    esac
+}
+is_installed() {
+    case $kind in
+    deb) dpkg-query -W -f '${Status}' "$1" 2>/dev/null | grep -q 'ok installed' ;;
+    rpm) rpm -q "$1" >/dev/null 2>&1 ;;
+    arch) pacman -Q "$1" >/dev/null 2>&1 ;;
+    esac
+}
+owner_of() {
+    case $kind in
+    deb) dpkg -S "$1" | cut -d: -f1 ;;
+    rpm) rpm -qf --qf '%{NAME}' "$1" ;;
+    arch) pacman -Qqo "$1" ;;
+    esac
+}
 
 section "$(. /etc/os-release && echo "$PRETTY_NAME"), $(uname -m)"
 case $kind in
@@ -86,13 +117,48 @@ deb)
 arch) pacman -Syu --noconfirm ;;
 esac
 
+if [ -n "$raspios" ]; then
+    section "The Raspberry Pi archive, for Raspberry Pi OS $raspios"
+    [ "$kind" = deb ] || fail "Raspberry Pi OS takes a .deb"
+    apt-get install -y --no-install-recommends ca-certificates gpg
+    # The archive's key as Raspberry Pi OS's raspberrypi-archive-keyring
+    # carries it: the key the archive publishes on its own binds its name
+    # with SHA-1, which Debian's apt no longer takes. The package comes
+    # unchecked, so only a keyring holding that key alone, known by its
+    # fingerprint, is used, and the archive is checked with it after.
+    echo "deb [trusted=yes] https://archive.raspberrypi.com/debian/ $raspios main" \
+        >/etc/apt/sources.list.d/raspi-keyring.list
+    apt-get update -q
+    (cd /tmp && apt-get download raspberrypi-archive-keyring)
+    rm /etc/apt/sources.list.d/raspi-keyring.list
+    dpkg-deb -x /tmp/raspberrypi-archive-keyring_*.deb /tmp/raspi-keyring
+    keyring=$(find /tmp/raspi-keyring/usr/share/keyrings -name 'raspberrypi-archive-keyring.*' | head -1)
+    [ -n "$keyring" ] || fail "raspberrypi-archive-keyring carries no keyring"
+    keys=$(gpg --show-keys --with-colons "$keyring" | awk -F: '/^pub:/ { getline; print $10 }')
+    [ "$keys" = "$raspios_key" ] || fail "raspberrypi-archive-keyring holds $keys, not $raspios_key alone"
+    installed_keyring=/usr/share/keyrings/$(basename "$keyring")
+    cp "$keyring" "$installed_keyring"
+    cat >/etc/apt/sources.list.d/raspi.sources <<SOURCES
+Types: deb
+URIs: https://archive.raspberrypi.com/debian/
+Suites: $raspios
+Components: main
+Signed-By: $installed_keyring
+SOURCES
+    apt-get purge -y --auto-remove gpg
+    apt-get update -q
+    apt-get install -y --no-install-recommends raspberrypi-archive-keyring
+    apt-get full-upgrade -y --no-install-recommends
+    apt-cache policy libc6 | sed -n 1,3p
+fi
+
 if [ -n "$previous" ]; then
     section "Install $(basename "$previous"), to upgrade from"
     install_package "$previous"
-    if [ -n "$previous_gptpd" ]; then
-        section "Install $(basename "$previous_gptpd") beside it"
-        install_package "$previous_gptpd"
-    fi
+fi
+if [ ${#own[@]} -gt 0 ]; then
+    section "Install $(for file in "${own[@]}"; do basename "$file"; done | paste -sd ' '), for triib to replace"
+    install_package "${own[@]}"
 fi
 
 section "Install $(basename "$package")"
@@ -146,6 +212,10 @@ grep -q '^ExecStart=/usr/bin/avb-endpointd --interface %i$' /usr/lib/systemd/use
 # avb-link@, RealtimeKit for host entities' realtime stream threads.
 command -v ethtool >/dev/null || fail "ethtool did not come in with triib"
 command -v tc >/dev/null || fail "tc did not come in with triib"
+# ALSA's default device is PipeWire, which triib's audio goes to.
+if [ "$kind" = deb ]; then
+    is_installed pipewire-alsa || fail "pipewire-alsa did not come in with triib"
+fi
 [ -f /usr/share/dbus-1/system-services/org.freedesktop.RealtimeKit1.service ] ||
     fail "RealtimeKit did not come in with triib"
 echo "all there"
@@ -162,22 +232,15 @@ grep -q '^ExecStart=/usr/bin/gptpd %i$' /usr/lib/systemd/system/gptpd@.service |
 /usr/bin/gptpd --version || fail "gptpd does not run"
 getent group gptpd >/dev/null || fail "installing made no gptpd group"
 echo "gptpd and its group are there"
-# The older release's gptpd package is gone, its files now triib's.
-if [ -n "$previous_gptpd" ]; then
-    case $kind in
-    deb)
-        owner=$(dpkg -S /usr/bin/gptpd | cut -d: -f1)
-        ! dpkg-query -W -f '${Status}' gptpd 2>/dev/null | grep -q 'ok installed' ||
-            fail "gptpd's own package is still installed"
-        ;;
-    rpm)
-        owner=$(rpm -qf --qf '%{NAME}' /usr/bin/gptpd)
-        ! rpm -q gptpd >/dev/null 2>&1 || fail "gptpd's own package is still installed"
-        ;;
-    esac
-    [ "$owner" = triib ] || fail "/usr/bin/gptpd belongs to $owner, not triib"
-    echo "triib replaced $(basename "$previous_gptpd")"
-fi
+# gptpd's and avb-endpointd's own packages are gone, their files now
+# triib's.
+for file in "${own[@]}"; do
+    name=$(package_name "$file")
+    ! is_installed "$name" || fail "$name's own package is still installed"
+    owner=$(owner_of "/usr/bin/$name")
+    [ "$owner" = triib ] || fail "/usr/bin/$name belongs to $owner, not triib"
+    echo "triib replaced $(basename "$file")"
+done
 
 # Releases up to 1.1.1 installed these under the old app ID, and up to
 # 1.2.0 ran ptp4l with units of their own.

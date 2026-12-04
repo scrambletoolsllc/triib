@@ -41,10 +41,12 @@ provides:
 conflicts:
   - avb-endpointd
   - gptpd
-# Replaces in a .deb, Obsoletes in an .rpm: apt and dnf take gptpd's own
-# package out for this one, rather than refusing.
+# Replaces in a .deb, Obsoletes in an .rpm: apt, dpkg and dnf take
+# gptpd's and avb-endpointd's own packages out for this one, rather than
+# refusing, as on a computer that had them for another app.
 replaces:
   - gptpd
+  - avb-endpointd
 
 contents:
   - src: ./stage/usr/
@@ -64,6 +66,9 @@ overrides:
   deb:
     depends:
       - libasound2
+      # ALSA's default device, which triib's audio goes to, is PipeWire
+      # only with this, which Raspberry Pi OS leaves out.
+      - pipewire-alsa
       - libpipewire-0.3-0
       - libc6 (>= 2.39)
       - libgcc-s1

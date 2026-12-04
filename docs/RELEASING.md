@@ -147,7 +147,7 @@ so the new one upgrades it, and removes triib at the end.
 
 | Package | Where | What |
 |---|---|---|
-| .deb, .rpm | Fresh containers of Debian 13, Ubuntu 24.04 and 26.04 and Fedora 44, x86_64 and ARM64; Ubuntu 24.04 for RISC-V, under QEMU | `packaging/tests/linux/test-package.sh`: installs with the package's dependencies only, then checks its files, `CAP_NET_RAW`, the endpoint check's warning, that every shared library is found, each program's version as a regular user, raw Ethernet as that user, and the window opening and drawing under a headless sway; then that removing leaves nothing |
+| .deb, .rpm | Fresh containers of Debian 13, Ubuntu 24.04 and 26.04 and Fedora 44, x86_64 and ARM64; Ubuntu 24.04 for RISC-V, under QEMU; Raspberry Pi OS (trixie) for ARM64, as Debian 13 with the Pi's archive, holding gptpd's and avb-endpointd's own packages for triib to replace | `packaging/tests/linux/test-package.sh`: installs with the package's dependencies only, then checks its files, `CAP_NET_RAW`, the endpoint check's warning, that every shared library is found, each program's version as a regular user, raw Ethernet as that user, and the window opening and drawing under a headless sway; then that removing leaves nothing |
 | Arch | A fresh Arch container, x86_64 only | `build-arch.sh` builds the PKGBUILD from this tree, gptpd's source included, then the same test, with gptpd's files and its version checked too |
 | MSI | GitHub's Windows Server 2025 and Windows 11 ARM runners | `packaging/tests/windows/test-msi.ps1`: checks every DLL the programs import against those Windows itself provides, then installs and checks the files, the entry in Apps, the PATH, the Start menu shortcut, each program and the window; then that uninstalling leaves nothing |
 | MSI, x64 | A Windows Server 2022 container, which has nothing installed | The same, without the window |
@@ -156,7 +156,9 @@ so the new one upgrades it, and removes triib at the end.
 To run one by hand:
 
 - Linux, with Docker: `packaging/tests/linux/run.sh debian:13
-  dist/triib_X.Y.Z-1_amd64.deb [previous.deb]`.
+  dist/triib_X.Y.Z-1_amd64.deb [previous.deb]`. For Raspberry Pi OS:
+  `packaging/tests/linux/run.sh raspios:trixie
+  dist/triib_X.Y.Z-1_arm64.deb - gptpd_*.deb avb-endpointd_*.deb`.
 - Windows, on a computer without triib installed, as it installs and
   removes it: `powershell -ExecutionPolicy Bypass -File
   packaging\tests\windows\test-msi.ps1 -Msi triib-X.Y.Z-x64.msi`. For a

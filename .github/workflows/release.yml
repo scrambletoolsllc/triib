@@ -20,7 +20,7 @@ env:
   # gptpd's release, from the gptp repository, which keeps the network's
   # time for host entities. Every Linux package carries it, built from its
   # tag, as no distribution has gptpd, so one package is all it takes.
-  GPTPD_VERSION: 0.2.3
+  GPTPD_VERSION: 0.2.4
   # avb-endpointd's release, from Linux-AVB-Endpoint, which runs host
   # entities and goes in triib's Linux packages until it has its own.
   AVB_ENDPOINTD_VERSION: 0.4.0
@@ -388,6 +388,12 @@ jobs:
           - arch: riscv64
             image: 'ubuntu:24.04'
             runner: ubuntu-24.04
+          # Raspberry Pi OS, as on a Raspberry Pi 5: Debian 13 with the
+          # Pi's archive, holding gptpd's and avb-endpointd's own packages,
+          # as another app's users have them, for triib to replace.
+          - arch: aarch64
+            image: 'raspios:trixie'
+            runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v5
@@ -405,20 +411,23 @@ jobs:
           fedora:*) package=$(ls packages/*.rpm) ;;
           *) package=$(ls packages/*.deb) ;;
           esac
-          previous=$(packaging/tests/previous-release.sh "$package" previous)
-          # The last release's gptpd package too, which its users installed
-          # beside triib, for this one, which carries gptpd, to replace.
-          gptpd=
-          if [ -n "$previous" ]; then
-            case $package in
-            *.deb) pattern="gptpd_*_${package##*_}" ;;
-            *.rpm) arch=${package%.rpm}; pattern="gptpd-*.${arch##*.}.rpm" ;;
-            esac
-            tag=$(gh release view --json tagName --jq .tagName)
-            gh release download "$tag" --pattern "$pattern" --dir previous --clobber || true
-            gptpd=$(find previous -maxdepth 1 -name "$pattern" | head -1)
-          fi
-          packaging/tests/linux/run.sh "$IMAGE" "$package" $previous $gptpd
+          case $IMAGE in
+          raspios:*)
+            # gptpd's and avb-endpointd's own packages, of the releases
+            # triib carries, in place of an older triib.
+            deb=${package##*_}
+            gh release download "v$GPTPD_VERSION" --repo scrambletools/gptp \
+              --pattern "gptpd_${GPTPD_VERSION}-*_$deb" --dir own
+            gh release download "avb-endpointd-v$AVB_ENDPOINTD_VERSION" \
+              --repo scrambletools/Linux-AVB-Endpoint \
+              --pattern "avb-endpointd_${AVB_ENDPOINTD_VERSION}-*_$deb" --dir own
+            packaging/tests/linux/run.sh "$IMAGE" "$package" - own/*.deb
+            ;;
+          *)
+            previous=$(packaging/tests/previous-release.sh "$package" previous)
+            packaging/tests/linux/run.sh "$IMAGE" "$package" "${previous:--}"
+            ;;
+          esac
         env:
           IMAGE: ${{ matrix.image }}
           GH_TOKEN: ${{ github.token }}

@@ -6,7 +6,7 @@ pkgrel=1
 # avb-endpointd, which runs them, go in this package, as no repository
 # has them for makepkg to install, and a split package would give them
 # triib's version. Their own packages can replace them.
-_gptpd=0.2.3
+_gptpd=0.2.4
 _avb_endpointd=0.4.0
 pkgdesc='Discover, connect and set up AVB and Milan devices'
 arch=('x86_64' 'aarch64' 'riscv64')
@@ -25,7 +25,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "gptp-$_gptpd.tar.gz::https://github.com/scrambletools/gptp/archive/refs/tags/v$_gptpd.tar.gz"
         "Linux-AVB-Endpoint-avb-endpointd-v$_avb_endpointd.tar.gz::https://github.com/scrambletools/Linux-AVB-Endpoint/archive/refs/tags/avb-endpointd-v$_avb_endpointd.tar.gz")
 sha256sums=('SKIP'
-            '673b55d50ff521cd0ad600a706c29b7c39acfe55b7df7cf04f87750dc2c1ce87'
+            '571d219458bbab1a6c64f16bbf89c4cfcc09671ff7a59e5f84fe6b935612d8d1'
             'a3379ee10ac0dfa32f29283f3f74bdf2acedbd9173d45a8b5251718ad357bc8e')
 
 prepare() {

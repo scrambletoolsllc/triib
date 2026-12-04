@@ -30,6 +30,18 @@ All notable changes to triib. Versions follow
   audio device counts as in use while a PipeWire link ends at it, and
   triib's edits of a host entity's file keep the settings in it that
   they do not know, as a later avb-endpointd may write.
+- The Linux packages carry gptpd 0.2.4. A port's file can run a
+  working clock on domain 1 beside domain 0, off by default, and
+  nothing else about it changes.
+- The .deb depends on pipewire-alsa, so ALSA's default device, which
+  triib's audio goes to, is PipeWire, as on Raspberry Pi OS, which
+  leaves it out.
+- The .deb and .rpm replace avb-endpointd's own package, as they did
+  gptpd's, where dpkg refused them and apt took it out first, as on a
+  computer that had it for another app.
+- The arm64 .deb is tested on Raspberry Pi OS (trixie), as on a
+  Raspberry Pi 5: Debian 13 with the Pi's archive, replacing gptpd's
+  and avb-endpointd's own packages.
 
 ## [1.5.6] - 2026-11-26
 
