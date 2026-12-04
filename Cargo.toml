@@ -26,7 +26,7 @@ triib-firmware = { path = "crates/triib-firmware", version = "1.5.6" }
 triib-devicelog = { path = "crates/triib-devicelog", version = "1.5.6" }
 # Pinned by revision, as prev pins it. A git-ignored .cargo/config.toml can
 # point it at a local checkout while changing both (see the README).
-scramble-ui = { git = "https://github.com/scrambletools/scramble-ui", rev = "44f04645e9593abe4ed12bc7c4fac463d9abe03b", version = "0.1.0" }
+scramble-ui = { git = "https://github.com/scrambletools/scramble-ui", rev = "8882e28c7fc69e7e335969d1d8b239f1371936f0", version = "0.1.0" }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
@@ -39,9 +39,11 @@ lto = "thin"
 codegen-units = 1
 strip = true
 
-# Right to left text in text inputs and the keyboard layout in use; the
+# Right to left text in text inputs, the keyboard layout in use, and
+# drawing on the CPU when the GPU's window surface can't be set up; the
 # copies live with scramble-ui, see its vendor/PATCHES.md.
 [patch.crates-io]
-iced_graphics = { git = "https://github.com/scrambletools/scramble-ui", rev = "44f04645e9593abe4ed12bc7c4fac463d9abe03b" }
-iced_widget = { git = "https://github.com/scrambletools/scramble-ui", rev = "44f04645e9593abe4ed12bc7c4fac463d9abe03b" }
-winit = { git = "https://github.com/scrambletools/scramble-ui", rev = "44f04645e9593abe4ed12bc7c4fac463d9abe03b" }
+iced_graphics = { git = "https://github.com/scrambletools/scramble-ui", rev = "8882e28c7fc69e7e335969d1d8b239f1371936f0" }
+iced_wgpu = { git = "https://github.com/scrambletools/scramble-ui", rev = "8882e28c7fc69e7e335969d1d8b239f1371936f0" }
+iced_widget = { git = "https://github.com/scrambletools/scramble-ui", rev = "8882e28c7fc69e7e335969d1d8b239f1371936f0" }
+winit = { git = "https://github.com/scrambletools/scramble-ui", rev = "8882e28c7fc69e7e335969d1d8b239f1371936f0" }

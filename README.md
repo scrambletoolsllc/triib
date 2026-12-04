@@ -346,7 +346,9 @@ scramble-ui = { path = "../scramble-ui" }
 
 [patch.crates-io]
 iced_graphics = { path = "../scramble-ui/vendor/iced_graphics" }
+iced_wgpu = { path = "../scramble-ui/vendor/iced_wgpu" }
 iced_widget = { path = "../scramble-ui/vendor/iced_widget" }
+winit = { path = "../scramble-ui/vendor/winit" }
 ```
 
 Once the scramble-ui change is pushed, move the pin to its revision and

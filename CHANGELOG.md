@@ -18,6 +18,9 @@ All notable changes to triib. Versions follow
 
 - The Streams tab leaves an entity's audio channel mappings out of a
   video stream's details, as it does for a media clock stream's.
+- Where a GPU offers a device but can't draw to triib's window, as on
+  a Windows on ARM computer without a usable GPU, triib draws on the
+  CPU instead of closing as it opens.
 
 ### Changed
 
