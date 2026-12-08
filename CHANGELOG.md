@@ -24,15 +24,18 @@ All notable changes to triib. Versions follow
 
 ### Changed
 
-- The Linux packages carry avb-endpointd 0.4.0. Its avb-link@ can set
+- The Linux packages carry avb-endpointd 0.4.1, which plaa's calls
+  need, with video inputs and outputs, PipeWire cameras and calls, all
+  off until an entity's file turns them on. Its avb-link@ can set
   an AVB port's interrupt moderation, off by default: where
   /etc/avb-link/INTERFACE.conf sets `RX_USECS`, the port's rx-usecs is
   set to it, `RX_USECS=0` for none, and without the file nothing about
   it changes. The Intel I226's default moderation spaces its
   interrupts some 245 µs apart under bulk traffic. A network stream's
   audio device counts as in use while a PipeWire link ends at it, and
-  triib's edits of a host entity's file keep the settings in it that
-  they do not know, as a later avb-endpointd may write.
+  triib's edits of a host entity's file keep the settings in it, plaa's
+  calls among them, and those at the file's top level that triib does
+  not know, as a later avb-endpointd may write.
 - The Linux packages carry gptpd 0.2.4. A port's file can run a
   working clock on domain 1 beside domain 0, off by default, and
   nothing else about it changes.
