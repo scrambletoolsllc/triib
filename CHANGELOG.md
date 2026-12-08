@@ -21,6 +21,9 @@ All notable changes to triib. Versions follow
 - Where a GPU offers a device but can't draw to triib's window, as on
   a Windows on ARM computer without a usable GPU, triib draws on the
   CPU instead of closing as it opens.
+- A window wider or taller than 2048 pixels no longer closes triib on a
+  Raspberry Pi 5: triib asks for the largest window the GPU can draw,
+  and one larger still is drawn as far as the GPU reaches.
 
 ### Changed
 
