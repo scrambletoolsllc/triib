@@ -3,7 +3,14 @@
 All notable changes to triib. Versions follow
 [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
+## [1.5.7] - 2026-12-08
+
+triib draws video streams on a Video map of their own and names their
+formats, and its edits of a host entity's file keep the call settings
+plaa saves there. The Linux packages carry avb-endpointd 0.4.1, which
+plaa's calls need, and gptpd 0.2.4, and the arm64 .deb installs on
+Raspberry Pi OS, as on a Raspberry Pi 5, where a window larger than 2048
+pixels no longer closes triib.
 
 ### Added
 
