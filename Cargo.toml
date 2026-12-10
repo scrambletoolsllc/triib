@@ -16,12 +16,10 @@ repository = "https://github.com/scrambletoolsllc/triib"
 atdecc = { version = "0.3.0", default-features = false }
 avb-mrp = { version = "0.1.4", default-features = false }
 avb-net = { version = "0.1.6", default-features = false }
-avb-stream = "0.5.0"
+avb-stream = "0.6.0"
 gptp = "0.3"
-# This computer's entities run in avb-endpointd, shared with plaa: its
-# files, status and meters. 0.4.1, whose files keep plaa's call settings,
-# isn't on crates.io yet, so it comes from its tag, avb-endpointd-v0.4.1.
-avb-endpointd = { git = "https://github.com/scrambletools/Linux-AVB-Endpoint", rev = "d1085eba012e5c9ceccb67ffc46752546fd90a7d", version = "0.4.1" }
+# This computer's entities run in avb-endpointd, shared with plaa.
+avb-endpointd = "0.5.0"
 triib-store = { path = "crates/triib-store", version = "1.5.7" }
 triib-firmware = { path = "crates/triib-firmware", version = "1.5.7" }
 triib-devicelog = { path = "crates/triib-devicelog", version = "1.5.7" }
@@ -49,11 +47,3 @@ iced_graphics = { git = "https://github.com/scrambletools/scramble-ui", rev = "3
 iced_wgpu = { git = "https://github.com/scrambletools/scramble-ui", rev = "3f1a6d133c202c73d7f96a7bcd26793b93f5650a" }
 iced_widget = { git = "https://github.com/scrambletools/scramble-ui", rev = "3f1a6d133c202c73d7f96a7bcd26793b93f5650a" }
 winit = { git = "https://github.com/scrambletools/scramble-ui", rev = "3f1a6d133c202c73d7f96a7bcd26793b93f5650a" }
-
-# avb-endpointd 0.4.1 needs atdecc 0.3.1 and avb-stream's muting, which
-# aren't on crates.io yet: until they are, the AVB crates come from the
-# commit avb-endpointd 0.4.1 is built with, so there is one of each.
-atdecc = { git = "https://github.com/scrambletools/avb", rev = "898308854f5fc01784ffb2504338937b07482f54" }
-avb-mrp = { git = "https://github.com/scrambletools/avb", rev = "898308854f5fc01784ffb2504338937b07482f54" }
-avb-net = { git = "https://github.com/scrambletools/avb", rev = "898308854f5fc01784ffb2504338937b07482f54" }
-avb-stream = { git = "https://github.com/scrambletools/avb", rev = "898308854f5fc01784ffb2504338937b07482f54" }

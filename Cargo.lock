@@ -286,7 +286,8 @@ dependencies = [
 [[package]]
 name = "atdecc"
 version = "0.3.1"
-source = "git+https://github.com/scrambletools/avb?rev=898308854f5fc01784ffb2504338937b07482f54#898308854f5fc01784ffb2504338937b07482f54"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5316ec153d6c2c683d458f1eaaba81e9ef758a6c8f4cbec0f2fe0c7b6024b5c9"
 dependencies = [
  "avb-mrp",
  "avb-net",
@@ -309,8 +310,9 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "avb-endpointd"
-version = "0.4.1"
-source = "git+https://github.com/scrambletools/Linux-AVB-Endpoint?rev=d1085eba012e5c9ceccb67ffc46752546fd90a7d#d1085eba012e5c9ceccb67ffc46752546fd90a7d"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5ed5cb3592e9ea6b70af373f1613b1e283729e2abafc56d7738c96747898e506"
 dependencies = [
  "atdecc",
  "avb-net",
@@ -321,15 +323,17 @@ dependencies = [
 [[package]]
 name = "avb-mrp"
 version = "0.1.8"
-source = "git+https://github.com/scrambletools/avb?rev=898308854f5fc01784ffb2504338937b07482f54#898308854f5fc01784ffb2504338937b07482f54"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2888bdad021a30a5d6b4456ada8128520fc68112b5ff57868ab64bd1087c67e6"
 dependencies = [
  "avb-net",
 ]
 
 [[package]]
 name = "avb-net"
-version = "0.1.6"
-source = "git+https://github.com/scrambletools/avb?rev=898308854f5fc01784ffb2504338937b07482f54#898308854f5fc01784ffb2504338937b07482f54"
+version = "0.1.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8ebdf8cab45b586d99b1c02d925112bb635382117efca87323505810c6208749"
 dependencies = [
  "libc",
  "raw-ether",
@@ -337,8 +341,9 @@ dependencies = [
 
 [[package]]
 name = "avb-stream"
-version = "0.5.0"
-source = "git+https://github.com/scrambletools/avb?rev=898308854f5fc01784ffb2504338937b07482f54#898308854f5fc01784ffb2504338937b07482f54"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a7e30bb1f080566a38a43f787834e18c69be7a33fb8ee8b5d42a013c83ab6e71"
 dependencies = [
  "atdecc",
  "avb-mrp",

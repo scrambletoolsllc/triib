@@ -3,6 +3,17 @@
 All notable changes to triib. Versions follow
 [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Changed
+
+- The Linux packages carry avb-endpointd 0.5.0. Each daemon leaves out
+  the entities of this computer's own network cards, so daemons on two
+  cards no longer list each other or show each device twice, and a
+  device's unnamed streams are numbered, as 8D Input 1 to 4.
+- triib takes avb-endpointd and the AVB crates from crates.io again,
+  rather than from git.
+
 ## [1.5.7] - 2026-12-08
 
 triib draws video streams on a Video map of their own and names their
