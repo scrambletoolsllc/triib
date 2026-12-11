@@ -28,6 +28,11 @@ All notable changes to triib. Versions follow
   reading laid out the whole window again, which kept triib busy. The
   entity table also measures each cell's text once now, rather than on
   every redraw.
+- The Streams tab's channel mapping menus measure each option once. They
+  measured every option on every redraw, which kept triib busy on
+  entities with many channels.
+- On Wayland, triib redraws a window the compositor has just resized
+  without waiting for its last frame, so the new size shows sooner.
 
 ## [1.5.7] - 2026-12-08
 
