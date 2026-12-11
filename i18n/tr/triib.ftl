@@ -198,6 +198,11 @@ stream-max-transit = Azami geçiş süresi
 stream-listeners = Dinleyiciler
 stream-listener-gone = { $entity } giriş { $input }, çevrim dışı
 stream-disconnect-listener = Bağlantıyı kes
+stream-preview = Önizle
+preview-stop = Durdur
+preview-waiting = Görüntü bekleniyor
+preview-counts = Görüntü { $pictures }, kayıp çerçeve { $lost }, geç { $late }
+preview-failed = Önizleme yok: { $reason }
 
 avb-interfaces = AVB arayüzleri
 avb-interface = Arayüz

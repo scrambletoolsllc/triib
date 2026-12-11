@@ -198,6 +198,11 @@ stream-max-transit = Max. átfutási idő
 stream-listeners = Hallgatók
 stream-listener-gone = { $entity } { $input }. bemenet, nem érhető el
 stream-disconnect-listener = Leválasztás
+stream-preview = Előnézet
+preview-stop = Leállítás
+preview-waiting = Várakozás a képekre
+preview-counts = Képek { $pictures }, elveszett keretek { $lost }, késve { $late }
+preview-failed = Nincs előnézet: { $reason }
 
 avb-interfaces = AVB-interfészek
 avb-interface = Interfész

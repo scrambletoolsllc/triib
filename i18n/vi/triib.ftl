@@ -196,6 +196,11 @@ stream-max-transit = Thời gian truyền tối đa
 stream-listeners = Bên nghe
 stream-listener-gone = { $entity } đầu vào { $input }, ngoại tuyến
 stream-disconnect-listener = Ngắt kết nối
+stream-preview = Xem trước
+preview-stop = Dừng
+preview-waiting = Đang chờ hình ảnh
+preview-counts = Hình ảnh { $pictures }, khung bị mất { $lost }, trễ { $late }
+preview-failed = Không thể xem trước: { $reason }
 
 avb-interfaces = Giao diện AVB
 avb-interface = Giao diện

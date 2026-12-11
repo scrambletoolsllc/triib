@@ -198,6 +198,11 @@ stream-max-transit = Max. doorlooptijd
 stream-listeners = Luisteraars
 stream-listener-gone = { $entity } ingang { $input }, niet online
 stream-disconnect-listener = Loskoppelen
+stream-preview = Voorvertoning
+preview-stop = Stoppen
+preview-waiting = Wachten op beelden
+preview-counts = Beelden { $pictures }, verloren frames { $lost }, te laat { $late }
+preview-failed = Geen voorvertoning: { $reason }
 
 avb-interfaces = AVB-interfaces
 avb-interface = Interface

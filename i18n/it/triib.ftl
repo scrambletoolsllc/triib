@@ -200,6 +200,11 @@ stream-max-transit = Tempo di transito max
 stream-listeners = Ascoltatori
 stream-listener-gone = { $entity } ingresso { $input }, non in linea
 stream-disconnect-listener = Disconnetti
+stream-preview = Anteprima
+preview-stop = Ferma
+preview-waiting = In attesa di immagini
+preview-counts = Immagini { $pictures }, frame persi { $lost }, in ritardo { $late }
+preview-failed = Nessuna anteprima: { $reason }
 
 avb-interfaces = Interfacce AVB
 avb-interface = Interfaccia

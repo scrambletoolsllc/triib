@@ -198,6 +198,11 @@ stream-max-transit = Max. transittid
 stream-listeners = Lyssnare
 stream-listener-gone = { $entity } ingång { $input }, inte online
 stream-disconnect-listener = Koppla från
+stream-preview = Förhandsvisa
+preview-stop = Stoppa
+preview-waiting = Väntar på bilder
+preview-counts = Bilder { $pictures }, förlorade ramar { $lost }, för sent { $late }
+preview-failed = Ingen förhandsvisning: { $reason }
 
 avb-interfaces = AVB-gränssnitt
 avb-interface = Gränssnitt

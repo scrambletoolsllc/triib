@@ -263,6 +263,15 @@ stream-listeners = Listeners
 stream-listener-gone = { $entity } input { $input }, not online
 # Tells the talker the listener no longer takes the stream.
 stream-disconnect-listener = Disconnect
+# Shows a video stream's pictures at the bottom of the inspector.
+stream-preview = Preview
+# Ends a video stream's preview.
+preview-stop = Stop
+preview-waiting = Waiting for pictures
+# How a previewed stream comes: pictures received, frames lost on the way, and pictures that came after they were due.
+preview-counts = Pictures { $pictures }, frames lost { $lost }, late { $late }
+# The preview could not run, and the reason the system gave.
+preview-failed = No preview: { $reason }
 
 avb-interfaces = AVB interfaces
 avb-interface = Interface

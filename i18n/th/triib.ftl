@@ -193,6 +193,11 @@ stream-max-transit = เวลาส่งผ่านสูงสุด
 stream-listeners = ผู้รับฟัง
 stream-listener-gone = { $entity } อินพุต { $input } ออฟไลน์
 stream-disconnect-listener = ตัดการเชื่อมต่อ
+stream-preview = แสดงตัวอย่าง
+preview-stop = หยุด
+preview-waiting = กำลังรอภาพ
+preview-counts = ภาพ { $pictures }, เฟรมที่หาย { $lost }, ล่าช้า { $late }
+preview-failed = แสดงตัวอย่างไม่ได้: { $reason }
 
 avb-interfaces = อินเทอร์เฟซ AVB
 avb-interface = อินเทอร์เฟซ

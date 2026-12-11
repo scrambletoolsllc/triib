@@ -196,6 +196,11 @@ stream-max-transit = زیادہ سے زیادہ ٹرانزٹ ٹائم
 stream-listeners = سامعین
 stream-listener-gone = { $entity } ان پٹ { $input }، آف لائن
 stream-disconnect-listener = منقطع کریں
+stream-preview = پیش منظر
+preview-stop = روکیں
+preview-waiting = تصاویر کا انتظار
+preview-counts = تصاویر { $pictures }، گم شدہ فریمز { $lost }، تاخیر سے { $late }
+preview-failed = پیش منظر نہیں: { $reason }
 
 avb-interfaces = AVB انٹرفیسز
 avb-interface = انٹرفیس

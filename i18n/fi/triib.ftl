@@ -198,6 +198,11 @@ stream-max-transit = Suurin läpikulkuaika
 stream-listeners = Kuuntelijat
 stream-listener-gone = { $entity } tulo { $input }, ei verkossa
 stream-disconnect-listener = Katkaise
+stream-preview = Esikatsele
+preview-stop = Pysäytä
+preview-waiting = Odotetaan kuvia
+preview-counts = Kuvat { $pictures }, kadonneet kehykset { $lost }, myöhässä { $late }
+preview-failed = Ei esikatselua: { $reason }
 
 avb-interfaces = AVB-liitännät
 avb-interface = Liitäntä

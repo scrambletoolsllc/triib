@@ -196,6 +196,11 @@ stream-max-transit = Muda wa juu wa kupita
 stream-listeners = Wasikilizaji
 stream-listener-gone = { $entity } ingizo { $input }, nje ya mtandao
 stream-disconnect-listener = Tenganisha
+stream-preview = Hakiki
+preview-stop = Simamisha
+preview-waiting = Inasubiri picha
+preview-counts = Picha { $pictures }, fremu zilizopotea { $lost }, zilizochelewa { $late }
+preview-failed = Hakuna hakiki: { $reason }
 
 avb-interfaces = Violesura vya AVB
 avb-interface = Kiolesura

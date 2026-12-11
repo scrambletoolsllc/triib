@@ -200,6 +200,11 @@ stream-max-transit = Timp maxim de tranzit
 stream-listeners = Ascultători
 stream-listener-gone = { $entity } intrarea { $input }, offline
 stream-disconnect-listener = Deconectează
+stream-preview = Previzualizare
+preview-stop = Oprește
+preview-waiting = Se așteaptă imagini
+preview-counts = Imagini { $pictures }, cadre pierdute { $lost }, întârziate { $late }
+preview-failed = Fără previzualizare: { $reason }
 
 avb-interfaces = Interfețe AVB
 avb-interface = Interfață

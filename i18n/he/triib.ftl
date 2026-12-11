@@ -197,6 +197,11 @@ stream-max-transit = זמן מעבר מרבי
 stream-listeners = מאזינים
 stream-listener-gone = { $entity } כניסה { $input }, לא מחובר
 stream-disconnect-listener = ניתוק
+stream-preview = תצוגה מקדימה
+preview-stop = עצירה
+preview-waiting = ממתין לתמונות
+preview-counts = תמונות { $pictures }, מסגרות שאבדו { $lost }, מאוחרות { $late }
+preview-failed = אין תצוגה מקדימה: { $reason }
 
 avb-interfaces = ממשקי AVB
 avb-interface = ממשק

@@ -183,6 +183,8 @@ pub struct Triib {
     pub stream_selected: Option<(EntityId, bool, u16)>,
     /// Whether the Streams tab's menu of streams a device adds is open.
     pub add_stream_open: bool,
+    /// The video stream shown at the bottom of the inspector.
+    pub preview: Option<crate::preview::Preview>,
     /// What the network thread was last told the window shows.
     watched: Watch,
     /// The entities' logos, decoded as they show.
@@ -372,6 +374,7 @@ pub enum Message {
     /// Updating an entity's firmware.
     Firmware(crate::firmware::Ask),
     DeviceLog(crate::device_log::Ask),
+    Preview(crate::preview::Ask),
     Nothing,
 }
 
@@ -464,6 +467,7 @@ impl Triib {
             agents: crate::agents::Agents::default(),
             stream_selected: None,
             add_stream_open: false,
+            preview: None,
             watched: Watch::default(),
             logos: crate::logos::Logos::default(),
             firmware: crate::firmware::Firmware::default(),
@@ -547,6 +551,7 @@ impl Triib {
             agents: crate::agents::Agents::default(),
             stream_selected: None,
             add_stream_open: false,
+            preview: None,
             watched: Watch::default(),
             logos: crate::logos::Logos::default(),
             firmware: crate::firmware::Firmware::load(),
@@ -914,6 +919,7 @@ impl Triib {
             Message::InterfacePicked(name) => {
                 if self.settings.interface.as_deref() != Some(name.as_str()) {
                     self.settings.interface = Some(name);
+                    self.preview = None;
                     self.save_settings();
                     self.start_network(false);
                 }
@@ -934,6 +940,9 @@ impl Triib {
             Message::InterfaceFiltersMenu(open) => self.interface_filters_open = open,
             Message::InspectorToggled => {
                 self.settings.inspector = !self.settings.inspector;
+                if !self.settings.inspector {
+                    self.preview = None;
+                }
                 self.save_settings();
             }
             #[cfg(target_os = "macos")]
@@ -1431,6 +1440,7 @@ impl Triib {
             }
             Message::Firmware(ask) => return crate::firmware::update(self, ask),
             Message::DeviceLog(ask) => return crate::device_log::update(self, ask),
+            Message::Preview(ask) => return crate::preview::update(self, ask),
             Message::Nothing => {}
         }
         Task::none()
@@ -1473,6 +1483,7 @@ impl Triib {
             meters,
             mac_meters,
             permission,
+            crate::preview::subscription(self),
             iced::system::theme_changes().map(Message::SystemTheme),
             Subscription::run(desktop::accent_changes).map(Message::SystemAccent),
             Subscription::run(crate::external_events).map(Message::External),

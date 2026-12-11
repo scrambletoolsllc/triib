@@ -200,6 +200,11 @@ stream-max-transit = أقصى زمن عبور
 stream-listeners = المستمعون
 stream-listener-gone = { $entity } الدخل { $input }، غير متصل
 stream-disconnect-listener = فصل
+stream-preview = معاينة
+preview-stop = إيقاف
+preview-waiting = في انتظار الصور
+preview-counts = الصور { $pictures }، الإطارات المفقودة { $lost }، المتأخرة { $late }
+preview-failed = لا توجد معاينة: { $reason }
 
 avb-interfaces = واجهات AVB
 avb-interface = الواجهة

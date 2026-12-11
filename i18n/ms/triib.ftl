@@ -193,6 +193,11 @@ stream-max-transit = Masa transit maks.
 stream-listeners = Pendengar
 stream-listener-gone = { $entity } input { $input }, tidak dalam talian
 stream-disconnect-listener = Putuskan
+stream-preview = Pratonton
+preview-stop = Henti
+preview-waiting = Menunggu gambar
+preview-counts = Gambar { $pictures }, bingkai hilang { $lost }, lewat { $late }
+preview-failed = Tiada pratonton: { $reason }
 
 avb-interfaces = Antara muka AVB
 avb-interface = Antara muka

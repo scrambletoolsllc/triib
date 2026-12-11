@@ -12,7 +12,7 @@ use atdecc::descriptor::{
 };
 use atdecc::model::{EntityModel, EnumerationState};
 use atdecc::stream_format::StreamFormat;
-use atdecc::{DiscoveredEntity, EntityCapabilities, EntityId};
+use atdecc::{DiscoveredEntity, EntityCapabilities, EntityId, MacAddress, StreamId};
 use avb_net::Interface;
 use iced::widget::{container, space, text_input};
 use iced::{Center, Element, Fill, Length, Theme};
@@ -672,7 +672,8 @@ fn inspector(triib: &Triib, width: Length, across: f32) -> Element<'_, Message> 
             across - INSPECTOR_TITLE_ROOM,
         )
         .name;
-        return component::side_sheet_sized(title, Message::InspectorToggled, page.body, width);
+        let sheet = component::side_sheet_sized(title, Message::InspectorToggled, page.body, width);
+        return crate::preview::under(triib, sheet, width);
     }
     let open = triib.inspector_tab;
     let body: Element<'_, Message> = match triib.selected {
@@ -729,7 +730,8 @@ fn inspector(triib: &Triib, width: Length, across: f32) -> Element<'_, Message> 
         }
         None => fl!("inspector-title"),
     };
-    component::side_sheet_tabbed(title, Message::InspectorToggled, tabs, body, width)
+    let sheet = component::side_sheet_tabbed(title, Message::InspectorToggled, tabs, body, width);
+    crate::preview::under(triib, sheet, width)
 }
 
 /// A label and its value, in the inspector.
@@ -1514,11 +1516,11 @@ pub(crate) fn picked_stream(
 /// A stream's ID, destination address and VLAN, as its stream info
 /// reports them, the stream an input is bound to; for an output without
 /// stream info, as its transmit state does.
-fn stream_addressing<'a>(
+pub(crate) fn addressing(
     model: &EntityModel,
     stream: &StreamDescriptor<'_>,
-) -> Vec<Element<'a, Message>> {
-    let reported = model
+) -> Option<(Option<StreamId>, Option<MacAddress>, Option<u16>)> {
+    model
         .stream_info(stream.descriptor_type, stream.index)
         .map(|info| {
             let valid = |flag| info.flags.contains(flag);
@@ -1538,8 +1540,15 @@ fn stream_addressing<'a>(
                 Some(state.destination),
                 Some(state.vlan_id),
             ))
-        });
-    let Some((stream_id, destination, vlan)) = reported else {
+        })
+}
+
+/// A stream's ID, destination address and VLAN, as fields.
+fn stream_addressing<'a>(
+    model: &EntityModel,
+    stream: &StreamDescriptor<'_>,
+) -> Vec<Element<'a, Message>> {
+    let Some((stream_id, destination, vlan)) = addressing(model, stream) else {
         return Vec::new();
     };
     let mut items = Vec::new();
@@ -1572,19 +1581,7 @@ fn stream_list<'a>(
     let rows: Vec<(bool, u16, String, String, Option<Meter>)> = streams
         .iter()
         .map(|stream| {
-            let name = triib.current_name(NameTarget {
-                entity: entity_id,
-                descriptor_type: stream.descriptor_type,
-                index: stream.index,
-                name_index: 0,
-            });
-            let name = if name.is_empty() {
-                model
-                    .name_of(stream.descriptor_type, stream.index)
-                    .map_or_else(|| fl!("common-unnamed"), str::to_owned)
-            } else {
-                name
-            };
+            let name = stream_name(triib, entity_id, model, stream);
             let meter = (!stream.is_media_clock())
                 .then(|| crate::meters::source(triib, entity_id, stream.is_input(), stream.index))
                 .flatten()
@@ -1683,6 +1680,28 @@ fn stream_list<'a>(
         .into()
 }
 
+/// A stream's name: as renamed here, else as its entity names it.
+pub(crate) fn stream_name(
+    triib: &Triib,
+    entity_id: EntityId,
+    model: &EntityModel,
+    stream: &StreamDescriptor<'_>,
+) -> String {
+    let name = triib.current_name(NameTarget {
+        entity: entity_id,
+        descriptor_type: stream.descriptor_type,
+        index: stream.index,
+        name_index: 0,
+    });
+    if name.is_empty() {
+        model
+            .name_of(stream.descriptor_type, stream.index)
+            .map_or_else(|| fl!("common-unnamed"), str::to_owned)
+    } else {
+        name
+    }
+}
+
 /// A stream's details: its name and format to change, what this computer
 /// sets for its own, and how it stands.
 fn stream_details<'a>(
@@ -1699,16 +1718,8 @@ fn stream_details<'a>(
         index: stream.index,
         name_index: 0,
     };
-    let title = triib.current_name(target);
-    let title = if title.is_empty() {
-        model
-            .name_of(stream.descriptor_type, stream.index)
-            .map_or_else(|| fl!("common-unnamed"), str::to_owned)
-    } else {
-        title
-    };
     let mut items = vec![
-        component::section(title),
+        component::section(stream_name(triib, entity_id, model, stream)),
         name_property(triib, fl!("inspector-name"), target),
     ];
     items.extend(crate::host_view::stream_rows(
@@ -1724,6 +1735,7 @@ fn stream_details<'a>(
     if let Some(state) = describe::stream_state(triib, entity_id, model, stream) {
         items.push(property(fl!("host-state"), state));
     }
+    items.extend(crate::preview::start_button(triib, entity_id, stream));
     // The way the network takes it here, as the network view draws it.
     if let Some((label, path)) = input
         .then(|| on_map.route((entity_id, stream.index)))
@@ -3201,6 +3213,13 @@ pub(crate) mod tests {
                 true,
                 Size::new(1280.0, 2000.0),
             ),
+            // A video stream input previewed at the bottom of the inspector.
+            (
+                "inspector-preview",
+                View::Entities,
+                true,
+                Size::new(1280.0, 900.0),
+            ),
             ("inspector-controls", View::Entities, true, desktop),
             (
                 "inspector-lite",
@@ -3349,6 +3368,10 @@ pub(crate) mod tests {
             if suffix.contains("media-clock") {
                 clocked_bench(&entities, &mut models);
             }
+            if suffix.contains("preview") {
+                let model = crate::preview::tests::monitor(&entities, &models);
+                models.insert(WIRED_ESP, model);
+            }
             if suffix == "matrix-desktop" || suffix.starts_with("presets") {
                 connected_bench(&entities, &mut models);
             }
@@ -3378,7 +3401,7 @@ pub(crate) mod tests {
                     host.entity_id()
                 });
             let mut triib = Triib::sample(settings, interface, shown, models);
-            triib.selected = if ["diagnostics", "controls", "lite", "lectern"]
+            triib.selected = if ["diagnostics", "controls", "lite", "lectern", "preview"]
                 .iter()
                 .any(|kind| suffix.contains(kind))
             {
@@ -3460,13 +3483,25 @@ pub(crate) mod tests {
                 InspectorTab::Descriptors
             } else if suffix.contains("diagnostics") || suffix.contains("alarms") {
                 InspectorTab::Diagnostics
-            } else if suffix.contains("mappings") || suffix.contains("device") {
+            } else if ["mappings", "device", "preview"]
+                .iter()
+                .any(|kind| suffix.contains(kind))
+            {
                 InspectorTab::Streams
             } else if suffix.contains("controls") {
                 InspectorTab::Controls
             } else {
                 InspectorTab::Entity
             };
+            if suffix.contains("preview") {
+                triib.stream_selected = Some((WIRED_ESP, true, 0));
+                triib.preview = Some(crate::preview::Preview {
+                    stream: (WIRED_ESP, true, 0),
+                    picture: Some(crate::preview::tests::bars()),
+                    counts: [4512, 3, 4509, 0, 2, 0],
+                    failure: None,
+                });
+            }
             if suffix.contains("filtered") {
                 triib.settings.matrix_connectable_only = true;
             }

@@ -196,6 +196,11 @@ stream-max-transit = 최대 전송 시간
 stream-listeners = 리스너
 stream-listener-gone = { $entity } 입력 { $input }, 오프라인
 stream-disconnect-listener = 연결 끊기
+stream-preview = 미리 보기
+preview-stop = 중지
+preview-waiting = 영상을 기다리는 중
+preview-counts = 영상 { $pictures }, 손실된 프레임 { $lost }, 지연 { $late }
+preview-failed = 미리 볼 수 없음: { $reason }
 
 avb-interfaces = AVB 인터페이스
 avb-interface = 인터페이스

@@ -198,6 +198,11 @@ stream-max-transit = Μέγ. χρόνος διέλευσης
 stream-listeners = Ακροατές
 stream-listener-gone = { $entity } είσοδος { $input }, εκτός σύνδεσης
 stream-disconnect-listener = Αποσύνδεση
+stream-preview = Προεπισκόπηση
+preview-stop = Διακοπή
+preview-waiting = Αναμονή για εικόνες
+preview-counts = Εικόνες { $pictures }, χαμένα πλαίσια { $lost }, καθυστερημένες { $late }
+preview-failed = Χωρίς προεπισκόπηση: { $reason }
 
 avb-interfaces = Διεπαφές AVB
 avb-interface = Διεπαφή

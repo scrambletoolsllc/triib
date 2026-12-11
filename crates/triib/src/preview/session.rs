@@ -1,0 +1,356 @@
+//! The preview's threads: the stream's reservation, its frames from the port, and its pictures decoded for the pane.
+
+use std::collections::HashSet;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::{Duration, Instant};
+
+use avb_net::MacAddress;
+use avb_stream::cvf::receive::Receiving;
+use avb_stream::cvf::{Codec, Coded, Counts};
+use avb_stream::reservation::{Heard, Input, Reservation};
+use ffmpeg::software::scaling;
+use ffmpeg::util::format::Pixel;
+use ffmpeg_next as ffmpeg;
+use iced::futures::channel::mpsc::Sender;
+use iced::widget::image;
+
+use super::{Event, Source};
+
+/// The longest side of a picture as the pane gets it.
+const LONGEST: u32 = 640;
+/// Pictures waiting to be decoded, past which the receiver skips to the next key picture.
+const WAITING: usize = 4;
+/// How often the counts go to the pane.
+const COUNTS_EVERY: Duration = Duration::from_millis(500);
+/// The longest the threads wait before looking whether to stop.
+const TICK: Duration = Duration::from_millis(100);
+/// How long before trying again to reserve the stream where no participant could be had.
+const RETRY: Duration = Duration::from_secs(1);
+
+/// The events of a stream previewed, from threads that run until the pane stops listening.
+pub fn events(source: &Source) -> impl iced::futures::Stream<Item = Event> + use<> {
+    let source = source.clone();
+    let (sender, receiver) = iced::futures::channel::mpsc::channel(2);
+    let _ = std::thread::Builder::new()
+        .name("preview".into())
+        .spawn(move || run(&source, sender));
+    receiver
+}
+
+/// Reserves the stream, takes its frames and decodes its pictures, until the pane goes.
+fn run(source: &Source, mut events: Sender<Event>) {
+    let stop = Arc::new(AtomicBool::new(false));
+    let reserving = {
+        let source = source.clone();
+        let stop = stop.clone();
+        std::thread::Builder::new()
+            .name("preview-msrp".into())
+            .spawn(move || reserve(&source, &stop))
+    };
+    let (sink, pictures) = mpsc::sync_channel(WAITING);
+    let counts = Arc::new(Counts::default());
+    let receiving = Receiving::start(
+        &source.interface,
+        source.stream_id,
+        MacAddress(source.destination),
+        sink,
+        counts.clone(),
+    );
+    match receiving {
+        Ok(receiving) => {
+            decode(&pictures, &counts, &mut events);
+            drop(receiving);
+        }
+        Err(error) => {
+            let _ = events.try_send(Event::Failed(error.to_string()));
+        }
+    }
+    stop.store(true, Ordering::Relaxed);
+    if let Ok(reserving) = reserving {
+        let _ = reserving.join();
+    }
+}
+
+/// Decodes the pictures that come into RGBA, each within [`LONGEST`] pixels, until the pane stops listening.
+fn decode(pictures: &mpsc::Receiver<Coded>, counts: &Counts, events: &mut Sender<Event>) {
+    idle();
+    ffmpeg::log::set_level(ffmpeg::log::Level::Quiet);
+    if let Err(error) = ffmpeg::init() {
+        let _ = events.try_send(Event::Failed(error.to_string()));
+        return;
+    }
+    let mut decoder: Option<Decoder> = None;
+    let mut counted = Instant::now();
+    while !events.is_closed() {
+        match pictures.recv_timeout(TICK) {
+            Ok(coded) => {
+                if decoder
+                    .as_ref()
+                    .is_none_or(|decoder| decoder.codec != coded.codec)
+                {
+                    match Decoder::open(coded.codec) {
+                        Ok(opened) => decoder = Some(opened),
+                        Err(error) => {
+                            let _ = events.try_send(Event::Failed(error.to_string()));
+                            return;
+                        }
+                    }
+                }
+                if let Some(picture) = decoder
+                    .as_mut()
+                    .and_then(|decoder| decoder.picture(&coded.data))
+                {
+                    let _ = events.try_send(Event::Picture(picture));
+                }
+            }
+            Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => return,
+        }
+        if counted.elapsed() >= COUNTS_EVERY {
+            counted = Instant::now();
+            let _ = events.try_send(Event::Counts(counts.read()));
+        }
+    }
+}
+
+/// A codec's decoder, and the scaler of its pictures to RGBA.
+struct Decoder {
+    codec: Codec,
+    video: ffmpeg::decoder::Video,
+    decoded: ffmpeg::frame::Video,
+    scaler: Option<scaling::Context>,
+    rgba: ffmpeg::frame::Video,
+}
+
+impl Decoder {
+    fn open(codec: Codec) -> Result<Self, ffmpeg::Error> {
+        let id = match codec {
+            Codec::H264 => ffmpeg::codec::Id::H264,
+            Codec::Mjpeg => ffmpeg::codec::Id::MJPEG,
+        };
+        let found = ffmpeg::decoder::find(id).ok_or(ffmpeg::Error::DecoderNotFound)?;
+        let mut context = ffmpeg::codec::Context::new_with_codec(found);
+        context.set_flags(ffmpeg::codec::Flags::LOW_DELAY);
+        context.set_threading(ffmpeg::threading::Config::count(1));
+        Ok(Self {
+            codec,
+            video: context.decoder().video()?,
+            decoded: ffmpeg::frame::Video::empty(),
+            scaler: None,
+            rgba: ffmpeg::frame::Video::empty(),
+        })
+    }
+
+    /// The last picture `data` decodes to, scaled; none for a picture that does not decode.
+    fn picture(&mut self, data: &[u8]) -> Option<image::Handle> {
+        self.video.send_packet(&ffmpeg::Packet::borrow(data)).ok()?;
+        let mut picture = None;
+        while self.video.receive_frame(&mut self.decoded).is_ok() {
+            picture = self.scaled();
+        }
+        picture
+    }
+
+    /// The picture decoded last, in RGBA within [`LONGEST`] pixels.
+    fn scaled(&mut self) -> Option<image::Handle> {
+        let (width, height) = (self.decoded.width(), self.decoded.height());
+        if width == 0 || height == 0 {
+            return None;
+        }
+        if let Some(full) = full_range(self.decoded.format(), self.decoded.color_range()) {
+            self.decoded.set_format(full);
+        }
+        let (out_width, out_height) = fitted(width, height);
+        let input = (self.decoded.format(), width, height);
+        let reusable = self.scaler.as_ref().is_some_and(|scaler| {
+            let definition = scaler.input();
+            (definition.format, definition.width, definition.height) == input
+                && scaler.output().width == out_width
+                && scaler.output().height == out_height
+        });
+        if !reusable {
+            self.scaler = Some(
+                scaling::Context::get(
+                    input.0,
+                    width,
+                    height,
+                    Pixel::RGBA,
+                    out_width,
+                    out_height,
+                    scaling::Flags::BILINEAR,
+                )
+                .ok()?,
+            );
+            self.rgba = ffmpeg::frame::Video::empty();
+        }
+        self.scaler
+            .as_mut()?
+            .run(&self.decoded, &mut self.rgba)
+            .ok()?;
+        let stride = self.rgba.stride(0);
+        let row = out_width as usize * 4;
+        let data = self.rgba.data(0);
+        let mut pixels = Vec::with_capacity(row * out_height as usize);
+        for line in data.chunks(stride).take(out_height as usize) {
+            pixels.extend_from_slice(line.get(..row)?);
+        }
+        Some(image::Handle::from_rgba(out_width, out_height, pixels))
+    }
+}
+
+/// A picture's size within [`LONGEST`] pixels on its longer side, as even numbers.
+fn fitted(width: u32, height: u32) -> (u32, u32) {
+    let longer = width.max(height);
+    if longer <= LONGEST {
+        return (width, height);
+    }
+    let scale =
+        |side: u32| ((u64::from(side) * u64::from(LONGEST) / u64::from(longer)) as u32).max(2) & !1;
+    (scale(width), scale(height))
+}
+
+/// The JPEG-range twin of a YUV format a decoder marks full range, which the scaler reads as such.
+fn full_range(format: Pixel, range: ffmpeg::color::Range) -> Option<Pixel> {
+    if range != ffmpeg::color::Range::JPEG {
+        return None;
+    }
+    match format {
+        Pixel::YUV420P => Some(Pixel::YUVJ420P),
+        Pixel::YUV422P => Some(Pixel::YUVJ422P),
+        Pixel::YUV444P => Some(Pixel::YUVJ444P),
+        _ => None,
+    }
+}
+
+/// Runs the calling thread in the idle class, below every stream's thread.
+#[allow(unsafe_code)]
+fn idle() {
+    let parameters = libc::sched_param { sched_priority: 0 };
+    // SAFETY: `parameters` is valid for the call, and 0 names the calling thread.
+    let _ = unsafe { libc::sched_setscheduler(0, libc::SCHED_IDLE, &parameters) };
+}
+
+/// Declares this computer a listener of the stream, through the port's participant where a program shares it, else through participants of its own, until `stop`.
+fn reserve(source: &Source, stop: &AtomicBool) {
+    let started = Instant::now();
+    let (sender, inputs) = mpsc::channel::<Input>();
+    let listened = HashSet::from([source.stream_id]);
+    let mut generation = 0;
+    let mut reservation: Option<Reservation> = None;
+    while !stop.load(Ordering::Relaxed) {
+        let since = started.elapsed();
+        let Some(held) = reservation.as_mut() else {
+            generation += 1;
+            reservation = reserved(source, &sender, generation, since);
+            if reservation.is_none() {
+                std::thread::sleep(RETRY);
+            }
+            continue;
+        };
+        let wait = held
+            .poll_timeout()
+            .map_or(TICK, |due| due.saturating_sub(since).min(TICK));
+        let input = inputs.recv_timeout(wait);
+        let since = started.elapsed();
+        match input {
+            Ok(Input::Msrp(bytes)) => held.handle_msrp(since, &bytes),
+            Ok(Input::Mvrp(bytes)) => held.handle_mvrp(since, &bytes),
+            Ok(Input::Shared(notice)) => {
+                if let Some(heard) = held.handle_notice(notice, &listened) {
+                    follow(held, since, heard);
+                }
+            }
+            Ok(Input::SharedClosed(closed)) => {
+                if held.generation() == Some(closed) {
+                    reservation = None;
+                    continue;
+                }
+            }
+            Err(_) => {}
+        }
+        held.handle_timeout(since);
+        for heard in held.poll_heard(&listened) {
+            follow(held, since, heard);
+        }
+        held.send();
+    }
+    if let Some(mut held) = reservation {
+        let since = started.elapsed();
+        held.unlisten(since, source.stream_id);
+        held.close(since);
+    }
+}
+
+/// The participants the stream is reserved through, listening to it.
+fn reserved(
+    source: &Source,
+    sender: &mpsc::Sender<Input>,
+    generation: u64,
+    since: Duration,
+) -> Option<Reservation> {
+    let mut reservation = Reservation::share(&source.interface, sender, generation, since)
+        .or_else(|| {
+            let mac = avb_net::interfaces::mac_of(&source.interface)?;
+            Reservation::own(&source.interface, mac, sender).ok()
+        })?;
+    reservation.begin(since);
+    reservation.leave_all(since);
+    if let Some(heard) = reservation.listen(source.stream_id) {
+        follow(&mut reservation, since, heard);
+    }
+    reservation.send();
+    Some(reservation)
+}
+
+/// Declares the listener for the talker heard, or withdraws it while none declares the stream.
+fn follow(reservation: &mut Reservation, since: Duration, heard: Heard) {
+    if let Heard::Talker(stream_id, talker) = heard {
+        reservation.follow(since, stream_id, talker.as_ref());
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pictures_fit_the_pane() {
+        assert_eq!(fitted(1920, 1080), (640, 360));
+        assert_eq!(fitted(800, 1280), (400, 640));
+        assert_eq!(fitted(640, 480), (640, 480));
+    }
+
+    /// A JPEG and an H.264 key picture decode to RGBA, the JPEG's red at full range.
+    #[test]
+    fn pictures_decode_to_rgba() {
+        ffmpeg::init().unwrap();
+        let mut jpeg = Decoder::open(Codec::Mjpeg).unwrap();
+        let picture = jpeg
+            .picture(include_bytes!("../../tests/video/red.jpg"))
+            .expect("a picture");
+        let image::Handle::Rgba {
+            width,
+            height,
+            pixels,
+            ..
+        } = picture
+        else {
+            panic!("RGBA pixels");
+        };
+        assert_eq!((width, height), (16, 16));
+        let &[red, green, blue, alpha] = &pixels[..4] else {
+            panic!("a pixel");
+        };
+        assert!(red > 240 && green < 16 && blue < 16 && alpha == 255);
+        let mut h264 = Decoder::open(Codec::H264).unwrap();
+        let picture = h264
+            .picture(include_bytes!("../../tests/video/key.h264"))
+            .expect("a picture");
+        let image::Handle::Rgba { width, height, .. } = picture else {
+            panic!("RGBA pixels");
+        };
+        assert_eq!((width, height), (64, 48));
+    }
+}

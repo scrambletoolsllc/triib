@@ -196,6 +196,11 @@ stream-max-transit = بیشینه زمان عبور
 stream-listeners = شنوندگان
 stream-listener-gone = { $entity } ورودی { $input }، آفلاین
 stream-disconnect-listener = قطع اتصال
+stream-preview = پیش‌نمایش
+preview-stop = توقف
+preview-waiting = در انتظار تصویر
+preview-counts = تصویرها { $pictures }، فریم‌های گم‌شده { $lost }، دیررس { $late }
+preview-failed = پیش‌نمایش ممکن نیست: { $reason }
 
 avb-interfaces = واسط‌های AVB
 avb-interface = واسط

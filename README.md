@@ -377,6 +377,12 @@ and `libclang-dev` on Debian and Ubuntu; `alsa-lib-devel`,
 `pipewire-devel` and `clang-devel` on Fedora; `alsa-lib`, `libpipewire`
 and `clang` on Arch).
 
+The video preview, which shows a video stream's pictures at the bottom
+of the inspector, is a build feature on Linux:
+`cargo build -p triib --features video-preview`. It needs FFmpeg's
+headers (`libavcodec-dev` and `libswscale-dev` on Debian and Ubuntu,
+`ffmpeg-free-devel` on Fedora, `ffmpeg` on Arch).
+
 On macOS it needs access to `/dev/bpf*`, as Wireshark's ChmodBPF or
 triib's package gives (or, until the next restart,
 `sudo chown $USER /dev/bpf*`). It reaches the Mac's own AVB entity

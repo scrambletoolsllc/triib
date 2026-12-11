@@ -35,6 +35,7 @@ mod monitor;
 mod netmap;
 mod network;
 mod presets;
+mod preview;
 mod rendering;
 mod settings;
 mod settings_view;

@@ -198,6 +198,11 @@ stream-max-transit = Max. doba průchodu
 stream-listeners = Posluchači
 stream-listener-gone = { $entity } vstup { $input }, není online
 stream-disconnect-listener = Odpojit
+stream-preview = Náhled
+preview-stop = Zastavit
+preview-waiting = Čeká se na snímky
+preview-counts = Snímky { $pictures }, ztracené rámce { $lost }, opožděné { $late }
+preview-failed = Náhled nelze zobrazit: { $reason }
 
 avb-interfaces = Rozhraní AVB
 avb-interface = Rozhraní

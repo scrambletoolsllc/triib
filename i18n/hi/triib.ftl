@@ -196,6 +196,11 @@ stream-max-transit = अधिकतम transit time
 stream-listeners = Listeners
 stream-listener-gone = { $entity } इनपुट { $input }, ऑनलाइन नहीं
 stream-disconnect-listener = डिसकनेक्ट करें
+stream-preview = पूर्वावलोकन
+preview-stop = रोकें
+preview-waiting = चित्रों की प्रतीक्षा
+preview-counts = चित्र { $pictures }, खोए frames { $lost }, देर से { $late }
+preview-failed = पूर्वावलोकन नहीं: { $reason }
 
 avb-interfaces = AVB interfaces
 avb-interface = Interface
