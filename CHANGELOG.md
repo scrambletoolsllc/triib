@@ -21,6 +21,14 @@ All notable changes to triib. Versions follow
 - triib takes avb-endpointd and the AVB crates from crates.io again. In
   1.5.7 they came from git.
 
+### Fixed
+
+- The Streams tab reads the meters only while it shows a stream that
+  has one. It read them 20 times a second for any entity, and each
+  reading laid out the whole window again, which kept triib busy. The
+  entity table also measures each cell's text once now, rather than on
+  every redraw.
+
 ## [1.5.7] - 2026-12-08
 
 triib draws video streams on a Video map of their own and names their

@@ -14,6 +14,7 @@ use iced::{Color, Element, Theme};
 use scramble_ui::{Scheme, shape};
 
 use crate::app::{Message, Triib};
+use crate::view::InspectorTab;
 
 /// The quietest level a meter shows, in dBFS.
 pub const FLOOR: f32 = -60.0;
@@ -214,6 +215,23 @@ pub fn source(triib: &Triib, entity_id: EntityId, input: bool, index: u16) -> Op
                 })
                 .map(|stream| (*host, true, stream.index))
         })
+}
+
+/// Whether the Streams tab shows a stream with a meter, which needs readings.
+pub fn shown(triib: &Triib) -> bool {
+    let Some(entity_id) = triib
+        .selected
+        .filter(|_| triib.settings.inspector && triib.inspector_tab == InspectorTab::Streams)
+    else {
+        return false;
+    };
+    triib.models.get(&entity_id).is_some_and(|model| {
+        model
+            .streams(false)
+            .chain(model.streams(true))
+            .filter(|stream| !stream.is_media_clock())
+            .any(|stream| source(triib, entity_id, stream.is_input(), stream.index).is_some())
+    })
 }
 
 /// A meter of a stream's first `channels` channels, up to two, a bar each,
@@ -424,6 +442,21 @@ mod tests {
             source(&triib, talker, false, output),
             Some((listener, true, input))
         );
+    }
+
+    /// The meters are read only while the Streams tab shows a stream with one.
+    #[test]
+    fn meters_are_read_only_where_one_shows() {
+        let showing = |host, selected, tab| {
+            let mut triib = bench_with_host(host);
+            triib.settings.inspector = true;
+            triib.selected = Some(selected);
+            triib.inspector_tab = tab;
+            shown(&triib)
+        };
+        assert!(showing(MAC_MINI, WIRED_ESP, InspectorTab::Streams));
+        assert!(!showing(MAC_MINI, WIRED_ESP, InspectorTab::Entity));
+        assert!(!showing(ENTITY, WIRED_ESP, InspectorTab::Streams));
     }
 
     /// Levels last read long ago are not where a new reading starts from.

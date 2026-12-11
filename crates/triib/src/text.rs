@@ -1,9 +1,19 @@
 //! Fitting text to the room it has, for widgets that draw their own.
 
+use std::cell::RefCell;
+use std::collections::HashMap;
+
 use iced::advanced::text::{Alignment, Paragraph as _, Shaping, Wrapping};
 use iced::alignment::Vertical;
 use iced::widget::text::LineHeight;
 use iced::{Font, Pixels, Size};
+
+/// How many widths [`measure`] keeps before it forgets them all.
+const KEPT: usize = 4096;
+
+thread_local! {
+    static WIDTHS: RefCell<HashMap<(String, Font, u32), f32>> = RefCell::new(HashMap::new());
+}
 
 /// Text cut to fit, and its width.
 #[derive(Debug, Clone)]
@@ -12,8 +22,23 @@ pub struct Fitted {
     pub name_width: f32,
 }
 
-/// How wide `content` is in `font` at `size` pixels.
+/// How wide `content` is in `font` at `size` pixels, shaped once and then kept.
 pub fn measure(content: &str, font: Font, size: f32) -> f32 {
+    let key = (content.to_owned(), font, size.to_bits());
+    if let Some(width) = WIDTHS.with_borrow(|widths| widths.get(&key).copied()) {
+        return width;
+    }
+    let width = shaped_width(content, font, size);
+    WIDTHS.with_borrow_mut(|widths| {
+        if widths.len() >= KEPT {
+            widths.clear();
+        }
+        widths.insert(key, width);
+    });
+    width
+}
+
+fn shaped_width(content: &str, font: Font, size: f32) -> f32 {
     use iced::advanced::graphics::text::Paragraph;
     Paragraph::with_text(iced::advanced::text::Text {
         content,

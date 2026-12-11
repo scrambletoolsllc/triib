@@ -1447,20 +1447,16 @@ impl Triib {
     }
 
     pub fn subscription(&self) -> Subscription<Message> {
-        // The meters, read while the Streams tab shows, where this
-        // computer runs entities whose streams they measure, and on a Mac
-        // where its own entity has its audio device.
-        let streams_shown = self.settings.inspector
-            && self.inspector_tab == InspectorTab::Streams
-            && self.selected.is_some();
-        let meters = if streams_shown && self.endpoints.is_some() {
+        // The meters, read only while the Streams tab shows a stream with one.
+        let metered = crate::meters::shown(self);
+        let meters = if metered && self.endpoints.is_some() {
             Subscription::run(crate::meters::readings)
                 .map(|reading| Message::Meters(crate::meters::Origin::Daemon, reading))
         } else {
             Subscription::none()
         };
         #[cfg(target_os = "macos")]
-        let mac_meters = match (streams_shown, self.this_mac(), &self.mac_audio_device) {
+        let mac_meters = match (metered, self.this_mac(), &self.mac_audio_device) {
             (true, Some(entity_id), Some(device)) => {
                 Subscription::run_with((device.clone(), entity_id), crate::mac_meters::readings)
                     .map(|reading| Message::Meters(crate::meters::Origin::Mac, reading))
