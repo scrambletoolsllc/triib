@@ -79,9 +79,9 @@
   "page": "index.html",
   "text": "A row for each entity, with the columns you pick, from product and firmware to media clock, grandmaster and logos. Change a clock source right in the list, and filter it to this computer's entities, without controllers, or to this computer's clock domain."
  },
- "b3e12f1c2db6": {
+ "ea757c97489c": {
   "page": "index.html",
-  "text": "Changes that matter"
+  "text": "Device settings"
  },
  "efc3bbfb7be2": {
   "page": "index.html",
@@ -159,9 +159,9 @@
   "page": "index.html",
   "text": "<code>triib-cli</code> does the same from scripts. The protocols are Rust crates of their own, <code>atdecc</code>, <code>avb-mrp</code> and <code>avb-net</code>, for other apps and for microcontrollers."
  },
- "154d8b27ed18": {
+ "09d6d4f7058e": {
   "page": "index.html",
-  "text": "At home on your desktop"
+  "text": "Look and languages"
  },
  "7ac541abf466": {
   "page": "index.html",
@@ -555,9 +555,9 @@
   "page": "guide.html",
   "text": "Inspector"
  },
- "882f5e43c361": {
+ "5cfa87167114": {
   "page": "guide.html",
-  "text": "Select an entity, in the matrix, the entity list or the network, and the inspector, titled by its name, shows all there is to know about it, in five tabs. A short value sits beside its label, a longer one under it."
+  "text": "Select an entity, in the matrix, the entity list or the network, and the inspector, titled by its name, shows it in five tabs. A short value sits beside its label, a longer one under it."
  },
  "a49d18d37eb2": {
   "page": "guide.html",
