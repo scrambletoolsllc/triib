@@ -11,7 +11,9 @@
 #
 # BINARY_DIR holds the two programs from a release build made with
 # TRIIB_PRODUCTION=1. DESTDIR is the staging root (empty for a direct
-# install) and PREFIX defaults to /usr.
+# install) and PREFIX defaults to /usr. With FFMPEG_DIR set to an FFmpeg
+# from scripts/ffmpeg-build.sh, which the video preview was built
+# against, its libraries go in PREFIX/lib/triib, where triib looks.
 set -euo pipefail
 
 binaries=${1:?usage: dist-install.sh BINARY_DIR [DESTDIR] [PREFIX]}
@@ -24,6 +26,15 @@ share="$destdir$prefix/share"
 install -Dm755 "$binaries/triib" "$destdir$prefix/bin/triib"
 install -Dm755 "$binaries/triib-cli" "$destdir$prefix/bin/triib-cli"
 install -Dm755 "$root/packaging/linux/endpoint-check" "$destdir$prefix/lib/triib/endpoint-check"
+if [ -n "${FFMPEG_DIR:-}" ]; then
+    for library in avcodec avutil swscale; do
+        soname=$(readelf -d "$FFMPEG_DIR/lib/lib$library.so" | sed -n 's/.*(SONAME).*\[\(.*\)\]/\1/p')
+        install -Dm644 "$FFMPEG_DIR/lib/$soname" "$destdir$prefix/lib/triib/$soname"
+    done
+    for license in "$FFMPEG_DIR"/share/licenses/ffmpeg/*; do
+        install -Dm644 "$license" "$share/licenses/triib/ffmpeg/${license##*/}"
+    done
+fi
 install -Dm644 "$root/data/$id.desktop" "$share/applications/$id.desktop"
 install -Dm644 "$root/data/$id.metainfo.xml" "$share/metainfo/$id.metainfo.xml"
 if [ -d "$root/data/icons" ]; then

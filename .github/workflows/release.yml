@@ -36,6 +36,9 @@ jobs:
     # the capability. GitHub has
     # no RISC-V runners, so that build is cross-compiled.
     if: ${{ !inputs.only || inputs.only == 'all' || inputs.only == 'linux' }}
+    env:
+      # The FFmpeg the packages carry in /usr/lib/triib for the video preview.
+      FFMPEG_DIR: ${{ github.workspace }}/ffmpeg
     strategy:
       fail-fast: false
       matrix:
@@ -50,6 +53,7 @@ jobs:
             runner: ubuntu-24.04
             deb: riscv64
             target: riscv64gc-unknown-linux-gnu
+            gnu: riscv64-linux-gnu
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v5
@@ -67,10 +71,12 @@ jobs:
         if: ${{ !matrix.target }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends desktop-file-utils libasound2-dev libpipewire-0.3-dev libclang-dev
+          sudo apt-get install -y --no-install-recommends desktop-file-utils libasound2-dev libpipewire-0.3-dev libclang-dev nasm patchelf
       - name: Install the cross toolchain and libraries
         if: ${{ matrix.target }}
         run: scripts/cross-setup.sh ${{ matrix.arch }}
+      - name: Build FFmpeg
+        run: scripts/ffmpeg-build.sh ffmpeg-source "$FFMPEG_DIR" ${{ matrix.gnu }}
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -95,13 +101,15 @@ jobs:
       - name: Build
         id: build
         run: |
+          # triib finds the FFmpeg it carries in /usr/lib/triib.
+          rpath="-C link-arg=-Wl,-rpath,/usr/lib/triib"
           if [ -n "$TARGET" ]; then
-            cargo build --release --locked -p triib -p triib-cli --target "$TARGET"
+            RUSTFLAGS=$rpath cargo build --release --locked -p triib -p triib-cli --features triib/video-preview --target "$TARGET"
             (cd endpointd && cargo build --release --locked -p avb-endpointd --features daemon -p avb-netraw --target "$TARGET")
             (cd gptp && cargo build --release --locked -p gptpd --target "$TARGET")
             release=$TARGET/release
           else
-            cargo build --release --locked -p triib -p triib-cli
+            RUSTFLAGS=$rpath cargo build --release --locked -p triib -p triib-cli --features triib/video-preview
             (cd endpointd && cargo build --release --locked -p avb-endpointd --features daemon -p avb-netraw)
             (cd gptp && cargo build --release --locked -p gptpd)
             release=release
@@ -119,7 +127,7 @@ jobs:
           run=""
           [ -n "$TARGET" ] && run="qemu-${{ matrix.arch }}-static -L /"
           for program in triib triib-cli; do
-            $run ${{ steps.build.outputs.binaries }}/$program --version
+            LD_LIBRARY_PATH=$FFMPEG_DIR/lib $run ${{ steps.build.outputs.binaries }}/$program --version
           done
           $run ${{ steps.build.outputs.endpointd }}/avb-endpointd --version
           $run ${{ steps.build.outputs.gptpd }}/gptpd --version
@@ -142,6 +150,11 @@ jobs:
       - name: Plain archive
         run: |
           tar -C stage -czf dist/triib-${{ steps.version.outputs.version }}-${{ matrix.arch }}-linux.tar.gz usr
+      - name: FFmpeg's source, which the packages' libraries are built from
+        if: matrix.arch == 'x86_64'
+        run: |
+          version=$(cat ffmpeg-source/RELEASE)
+          git -C ffmpeg-source archive --format=tar.gz --prefix="ffmpeg-$version/" -o "$PWD/dist/ffmpeg-$version.tar.gz" HEAD
       - uses: actions/upload-artifact@v4
         with:
           name: linux-${{ matrix.arch }}

@@ -430,5 +430,11 @@ otherwise, any contribution intentionally submitted for inclusion in triib
 by you, as defined in the Apache-2.0 license, shall be dual licensed as
 above, without any additional terms or conditions.
 
+triib's Debian and RPM packages and Linux archives carry FFmpeg's
+libraries for the video preview, under the GNU LGPL 2.1 or later. They
+are built from FFmpeg's own source, which is beside the packages in each
+release, with only its H.264 and MJPEG decoders. Their licenses and
+build options install in `/usr/share/licenses/triib/ffmpeg`.
+
 Milan is a trademark of Avnu Alliance. triib is not certified by Avnu
 Alliance.

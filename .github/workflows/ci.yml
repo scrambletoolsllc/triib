@@ -16,6 +16,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
+    env:
+      # On Linux, the video preview too, against the FFmpeg the packages carry.
+      FEATURES: ${{ matrix.os == 'ubuntu-latest' && '--features triib/video-preview' || '' }}
+      FFMPEG_DIR: ${{ github.workspace }}/ffmpeg
+      LD_LIBRARY_PATH: ${{ github.workspace }}/ffmpeg/lib
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
@@ -28,14 +33,24 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libasound2-dev libpipewire-0.3-dev libclang-dev
+          sudo apt-get install -y --no-install-recommends libasound2-dev libpipewire-0.3-dev libclang-dev nasm patchelf
+      - name: FFmpeg from an earlier run
+        if: runner.os == 'Linux'
+        id: ffmpeg
+        uses: actions/cache@v4
+        with:
+          path: ffmpeg
+          key: ffmpeg-${{ runner.arch }}-${{ hashFiles('scripts/ffmpeg-build.sh') }}
+      - name: Build FFmpeg
+        if: runner.os == 'Linux' && steps.ffmpeg.outputs.cache-hit != 'true'
+        run: scripts/ffmpeg-build.sh ffmpeg-source "$FFMPEG_DIR"
       - name: Format
         run: cargo fmt --all --check
       # Locked, so a Cargo.lock naming a local scramble-ui checkout fails.
       - name: Clippy
-        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        run: cargo clippy --workspace --all-targets --locked ${{ env.FEATURES }} -- -D warnings
       - name: Test
-        run: cargo test --workspace --locked
+        run: cargo test --workspace --locked ${{ env.FEATURES }}
 
   deny:
     runs-on: ubuntu-latest

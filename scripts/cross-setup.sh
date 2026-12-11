@@ -42,7 +42,7 @@ SOURCES
 sudo dpkg --add-architecture "$debarch"
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends \
-  pkg-config desktop-file-utils file qemu-user-static \
+  pkg-config desktop-file-utils file patchelf qemu-user-static \
   gcc-$triple libc6-dev-$debarch-cross libasound2-dev:$debarch \
   libpipewire-0.3-dev:$debarch libclang-dev
 

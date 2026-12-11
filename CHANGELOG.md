@@ -5,6 +5,13 @@ All notable changes to triib. Versions follow
 
 ## [Unreleased]
 
+### Added
+
+- On Linux, a video stream's Preview button in the inspector's Streams
+  tab shows its pictures at the bottom of the inspector. The Debian and
+  RPM packages carry the FFmpeg libraries that decode them, H.264 and
+  MJPEG only, and the Arch package uses the system's FFmpeg.
+
 ### Changed
 
 - The Linux packages carry avb-endpointd 0.5.0. Each daemon leaves out
