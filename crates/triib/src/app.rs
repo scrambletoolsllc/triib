@@ -193,6 +193,8 @@ pub struct Triib {
     pub firmware: crate::firmware::Firmware,
     /// Devices' logs read, the one shown, and their crash dumps.
     pub device_logs: crate::device_log::DeviceLogs,
+    /// The Updates row in Settings.
+    pub updater: scramble_ui::update::Updater,
 }
 
 /// What the network thread for the chosen interface is doing.
@@ -337,6 +339,8 @@ pub enum Message {
     PresetDeleted(String),
     SettingsClosed,
     SettingsTab(SettingsTab),
+    /// The Updates row in Settings.
+    Update(scramble_ui::update::Event),
     LanguageSelected(String),
     AppearanceSelected(Appearance),
     SystemAccentToggled(bool),
@@ -471,6 +475,7 @@ impl Triib {
             watched: Watch::default(),
             logos: crate::logos::Logos::default(),
             firmware: crate::firmware::Firmware::default(),
+            updater: crate::update::updater(),
         }
     }
 
@@ -555,6 +560,7 @@ impl Triib {
             watched: Watch::default(),
             logos: crate::logos::Logos::default(),
             firmware: crate::firmware::Firmware::load(),
+            updater: crate::update::updater(),
         };
         triib.reload_omarchy();
         triib.apply_motion();
@@ -861,6 +867,11 @@ impl Triib {
     /// shows, should that have changed.
     pub fn update(&mut self, message: Message) -> Task<Message> {
         let task = self.handle(message);
+        self.updater.hold(
+            self.firmware
+                .uploading()
+                .then(|| crate::fl!("update-held-firmware")),
+        );
         // An entity starting is listed as such until it is heard, or the
         // list shows another interface.
         let interface = self.settings.interface.as_deref();
@@ -1261,9 +1272,19 @@ impl Triib {
             }
             Message::SettingsClosed => self.settings_open = false,
             Message::SettingsTab(tab) => self.settings_tab = tab,
+            Message::Update(event) => {
+                return match self.updater.update(event) {
+                    scramble_ui::update::Effect::Task(task) => task.map(Message::Update),
+                    scramble_ui::update::Effect::Quit => {
+                        self.save_settings();
+                        iced::exit()
+                    }
+                };
+            }
             Message::LanguageSelected(tag) => {
                 self.settings.language = tag;
                 crate::i18n::set_language(self.settings.chosen_language());
+                crate::update::note(&mut self.updater);
                 self.apply_input_direction();
                 #[cfg(target_os = "macos")]
                 crate::menu_macos::install(&self.settings);

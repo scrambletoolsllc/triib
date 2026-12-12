@@ -163,6 +163,20 @@ pub struct Firmware {
 }
 
 impl Firmware {
+    /// Whether an image is on its way to an entity, which quitting triib would cut off.
+    pub fn uploading(&self) -> bool {
+        self.updates.values().any(|update| {
+            matches!(
+                update.stage,
+                Stage::Locking
+                    | Stage::Starting
+                    | Stage::Writing { .. }
+                    | Stage::Storing { .. }
+                    | Stage::Aborting
+            )
+        })
+    }
+
     /// What images took before, kept in the state folder.
     pub fn load() -> Self {
         let learned = learned_file()

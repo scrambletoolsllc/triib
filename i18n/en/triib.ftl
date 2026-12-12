@@ -58,6 +58,10 @@ settings-allow-outside-control-note = Agents such as Claude Code can see and cha
 # $agents is a list of agent names, such as claude-code.
 settings-allowed-agents = Allowed: { $agents }
 settings-forget-agents = Forget
+# Under an available update, on Linux: what installing it also restarts.
+update-restarts-entities = Updating also restarts this computer's AVB entities, so their streams stop for a moment.
+# Why Update and Restart is dimmed while a device takes new firmware.
+update-held-firmware = A device is getting new firmware. Update once it's done.
 settings-storage = Storage
 settings-storage-presets = Presets folder
 settings-storage-apply = Apply

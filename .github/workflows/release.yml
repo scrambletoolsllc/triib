@@ -606,15 +606,57 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
+      - name: The scramble-ui revision triib is built on
+        id: scramble-ui
+        run: echo "rev=$(sed -n 's/^scramble-ui = .*rev = "\([0-9a-f]*\)".*/\1/p' Cargo.toml)" >>"$GITHUB_OUTPUT"
+      # Its scripts/update-manifest.py writes and signs update.json.
+      - uses: actions/checkout@v5
+        with:
+          repository: scrambletools/scramble-ui
+          ref: ${{ steps.scramble-ui.outputs.rev }}
+          path: scramble-ui
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
-      - name: Collect files and notes
+      - name: Collect files
         run: |
           mkdir -p upload
           cp artifacts/linux-*/* artifacts/windows-*/* artifacts/macos-*/* upload/
           # The PKGBUILD and its install file, to build the Arch package.
           cp artifacts/aur/* upload/
+      # The manifest triib's Check for Updates reads: the files each kind
+      # of install takes, signed with the key whose public half is in
+      # crates/triib/src/update.rs. The tarball and Arch update by hand.
+      - name: Sign the update manifest
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          key="$RUNNER_TEMP/update.pem"
+          trap 'rm -f "$RUNNER_TEMP/update.pem"' EXIT
+          (umask 077 && printf '%s\n' "$UPDATE_SIGNING_KEY" >"$key")
+          script=scramble-ui/scripts/update-manifest.py
+          expected=$(sed -n 's/^pub const KEY: &str = "\([0-9a-f]*\)";$/\1/p' crates/triib/src/update.rs)
+          actual=$(python3 "$script" public "$key")
+          if [ -z "$expected" ] || [ "$actual" != "$expected" ]; then
+            echo "UPDATE_SIGNING_KEY's public key is $actual, but triib checks for ${expected:-none}" >&2
+            exit 1
+          fi
+          targets=()
+          for arch in x86_64 aarch64 riscv64; do
+            case $arch in x86_64) deb=amd64 ;; aarch64) deb=arm64 ;; riscv64) deb=riscv64 ;; esac
+            targets+=("linux-$arch-deb=triib_$version-1_$deb.deb" "linux-$arch-rpm=triib-$version-1.$arch.rpm")
+          done
+          for arch in x86_64 aarch64; do
+            case $arch in x86_64) windows=x64 mac=x86_64 ;; aarch64) windows=arm64 mac=arm64 ;; esac
+            targets+=("windows-$arch-msi=triib-$version-$windows.msi"
+              "windows-$arch-zip=triib-$version-$windows-windows.zip"
+              "macos-$arch-pkg=triib-$version-$mac.pkg")
+          done
+          python3 "$script" write --app triib --version "$version" --tag "$GITHUB_REF_NAME" \
+            --key "$key" upload "${targets[@]}"
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+      - name: Sums and notes
+        run: |
           # No gptpd packages beside triib's: each carries gptpd, and
           # replaces gptpd's own package where an older release put it.
           (cd upload && sha256sum * >SHA256SUMS)

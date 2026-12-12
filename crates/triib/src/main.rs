@@ -45,6 +45,7 @@ mod text;
 mod title_bar_macos;
 mod tools;
 mod topology;
+mod update;
 mod vendor;
 mod video;
 mod view;
@@ -94,6 +95,9 @@ pub fn post(event: External) {
 const INTERFACE_POLL: std::time::Duration = std::time::Duration::from_secs(2);
 
 fn main() -> iced::Result {
+    if let Some(code) = scramble_ui::update::run_helper(&update::APP) {
+        std::process::exit(code);
+    }
     crash::install();
     if let Some(argument) = std::env::args().nth(1) {
         match argument.as_str() {

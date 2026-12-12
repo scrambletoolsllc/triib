@@ -93,6 +93,7 @@ pub fn set_language(tag: Option<&str>) {
         keep_toolbar_shown: crate::fl!("common-keep-toolbar-shown"),
         auto_hide_toolbar: crate::fl!("common-auto-hide-toolbar"),
     });
+    scramble_ui::update::set_language(&LOADER.current_language().to_string());
 }
 
 /// The languages triib has text for: each one's tag and its name in its

@@ -18,7 +18,7 @@ video-preview = ["dep:ffmpeg-next"]
 iced = { version = "0.14", features = ["advanced", "canvas"] }
 png = "0.18"
 serde = { version = "1", features = ["derive"] }
-scramble-ui.workspace = true
+scramble-ui = { workspace = true, features = ["update"] }
 atdecc = { workspace = true, features = ["std"] }
 avb-mrp.workspace = true
 avb-net = { workspace = true, features = ["std"] }

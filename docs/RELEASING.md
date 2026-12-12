@@ -98,6 +98,36 @@ triib sends and receives raw Ethernet, which each system guards:
   triib-cli. Its last page says that this computer cannot be an AVB
   endpoint on Windows.
 
+## Updates
+
+triib's Settings has scramble-ui's Check for Updates row (see
+scramble-ui's `docs/UPDATES.md`). It reads `update.json` and
+`update.json.sig` from the latest published release, refuses a manifest
+that isn't signed with triib's key, and checks each download's size and
+SHA-256 against it. Only builds made with `TRIIB_PRODUCTION=1` show the
+row.
+
+| Install | How it updates |
+|---|---|
+| MSI, zip | The helper installs the new one once triib quits, then starts it |
+| macOS `.pkg` | The same, through Apple's `installer` behind one password prompt, once `pkgutil` finds the package signed by Scramble Tools LLC and notarized |
+| .deb, .rpm | The same, through pkexec; then `systemctl --user try-restart 'avb-endpointd@*.service'` moves this computer's entities onto the new avb-endpointd |
+| Arch | A notice with the command that builds the latest release's `PKGBUILD` |
+| Tarball | A notice, as a new `avb-netraw` needs root to get `CAP_NET_RAW` back |
+| Homebrew | A notice with `brew upgrade --cask triib` |
+
+The release workflow writes the manifest from the files it built, with
+scramble-ui's `scripts/update-manifest.py` at the revision triib pins,
+and signs it with the `UPDATE_SIGNING_KEY` secret. It stops when that
+key's public half isn't the one in `crates/triib/src/update.rs`. The
+private key lives only in that secret and in an offline copy the owner
+keeps; `update-manifest.py keygen` made it. Never replace a release's files by
+hand after the draft is made: their hashes would no longer match the
+signed manifest, and every update to that release would fail.
+
+A release with the updater can only update to a later one. Anyone on
+1.5.7 or older updates by hand once.
+
 ## Steps
 
 1. Update the version in `Cargo.toml`, the workspace version and the
@@ -119,8 +149,9 @@ triib sends and receives raw Ethernet, which each system guards:
    `gh workflow run release.yml -f only=windows`.
 4. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`. The workflow
    checks that the tag matches `Cargo.toml`, builds the packages and
-   drafts a release with them, `SHA256SUMS`, and a `PKGBUILD` with the
-   source checksum filled in, beside its `triib.install`. Check the draft
+   drafts a release with them, the signed `update.json`, `SHA256SUMS`,
+   and a `PKGBUILD` with the source checksum filled in, beside its
+   `triib.install`. Check the draft
    and publish it, by hand or with `gh` signed in as yourself: publishing
    rebuilds the website, whose download table, Download button and specs
    take the version and the links from the latest release. A release

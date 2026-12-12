@@ -151,7 +151,7 @@ fn general(triib: &Triib) -> iced::widget::Column<'_, Message> {
         .find(|choice| choice.tag == triib.settings.language)
         .unwrap_or(&choices[0])
         .clone();
-    scramble_ui::column![
+    let general = scramble_ui::column![
         component::section(fl!("settings-language")),
         dropdown::pick(choices, Some(selected), |choice: Language| {
             Message::LanguageSelected(choice.tag)
@@ -169,7 +169,13 @@ fn general(triib: &Triib) -> iced::widget::Column<'_, Message> {
         ),
         allowed_agents(triib),
     ]
-    .spacing(12)
+    .spacing(12);
+    if !triib.updater.shown() {
+        return general;
+    }
+    general
+        .push(component::section(triib.updater.title()))
+        .push(triib.updater.view(Message::Update))
 }
 
 /// The agents the user allowed to control triib, and forgetting them.
