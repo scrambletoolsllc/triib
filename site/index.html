@@ -51,12 +51,20 @@
         <p>Bridges and devices in their clock domains, from each entity's gPTP path, every stream's traffic on each link as its own wire, and the clock tree from the grandmaster, with each device in sync or not. A failed reservation shows in red where it stops.</p>
       </article>
       <article>
+        <h3>Video streams</h3>
+        <p>Video streams, such as a camera's H.264 and MJPEG, get a map of their own, with their formats named. On Linux, Preview in the inspector shows a stream's pictures, which triib receives itself.</p>
+      </article>
+      <article>
         <h3>A list of every entity</h3>
         <p>A row for each entity, with the columns you pick, from product and firmware to media clock, grandmaster and logos. Change a clock source right in the list, and filter it to this computer's entities, without controllers, or to this computer's clock domain.</p>
       </article>
       <article>
         <h3>Device settings</h3>
         <p>Rename entities, pick their configurations, change stream formats, sampling rates, clock sources and max transit times, map channels to streams, set controls such as gain and mute, and make a device identify itself.</p>
+      </article>
+      <article>
+        <h3>Firmware updates</h3>
+        <p>Update a device's firmware over ATDECC, and its coprocessor's where it has one, from the inspector, <code>triib-cli</code> or an AI agent. triib checks that the file suits the device before it goes, shows how far the update has got, and tells you if the device goes back to the firmware it had.</p>
       </article>
       <article>
         <h3>Presets</h3>
@@ -71,6 +79,10 @@
         <p>Every ATDECC frame sent and heard, decoded in plain words, with the ones that break the rules marked and the reason given.</p>
       </article>
       <article>
+        <h3>A device's own log</h3>
+        <p>Follow the log a device keeps, such as an ESP32 board's console without its cable, with each boot and restart marked, and save or erase its crash dump.</p>
+      </article>
+      <article>
         <h3>AVB Lite</h3>
         <p>See how devices run <a href="https://github.com/avbcommunity/profiles/blob/main/avb_lite.md">AVB Lite</a> over switches that are not AVB bridges: their mode and why, their PTP offset, what their streams take of each link, and the alarms the profile calls for.</p>
       </article>
@@ -80,7 +92,7 @@
       </article>
       <article>
         <h3>Host entities</h3>
-        <p>On Linux, on an interface with a PTP hardware clock, with nothing to set up, triib runs Milan entities with any number of streams each way: AAF or AM824 audio at 48, 96 or 192 kHz, each stream with its own virtual audio device or one of the computer's and a peak meter in the inspector, and CRF media clock streams, any input the entity's clock source.</p>
+        <p>On Linux, on an interface with a PTP hardware clock, with nothing to set up, triib runs Milan entities with any number of streams each way: AAF or AM824 audio at 48, 96 or 192 kHz, each stream with its own virtual audio device or one of the computer's and a peak meter in the inspector, and CRF media clock streams, any input the entity's clock source. They run from login whether triib is open or not, beside a default entity any app plays into and records from, and other devices' streams on the network get audio devices of their own.</p>
       </article>
       <article>
         <h3>The Mac's own entity</h3>
@@ -97,6 +109,10 @@
       <article>
         <h3>Look and languages</h3>
         <p>Light or dark, in the accent color of your system or its Omarchy theme, or one you pick, and in 38 languages, right to left among them. On a Mac, the menu bar has triib's menus.</p>
+      </article>
+      <article>
+        <h3>Updates</h3>
+        <p>Check for Updates in Settings finds a newer release, and Update and Restart installs it and starts triib again, once triib has verified the release's signature. The Windows installer and zip, the Mac package and the Debian and RPM packages update this way, and an Arch package or a Homebrew install gets the command that updates it.</p>
       </article>
     </div>
     <div class="gallery">

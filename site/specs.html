@@ -53,6 +53,7 @@
 <tr><th>Network</th><td>A wired Ethernet interface, through raw sockets on Linux, opened by one small helper holding <code>CAP_NET_RAW</code>, BPF on macOS and Npcap on Windows</td></tr>
 <tr><th>Graphics</th><td>The GPU through Vulkan on Linux, DirectX 12 or Vulkan on Windows, and Metal on macOS; the CPU when no GPU backend starts</td></tr>
 <tr><th>Look</th><td>Material Design 3, light or dark, in the accent color of the system or its Omarchy theme, or one picked; on a Mac, a menu bar with triib's menus</td></tr>
+<tr><th>Updates</th><td>Check for Updates in Settings reads the latest release's manifest from GitHub and verifies its Ed25519 signature; Update and Restart downloads the file for this install, checks its SHA-256, installs it, asking for an administrator's password where installing needs one, and starts triib again. The MSI and zip on Windows, the .pkg on macOS and the .deb and .rpm on Linux update this way, the .deb and .rpm also restarting this computer's entities; an Arch package or a Homebrew install gets the command that updates it, and the tarball is updated by hand</td></tr>
 <tr><th>The Mac's own entity</th><td>Read and controlled through Apple's AudioVideoBridging framework, as macOS never hands it what a program writes to BPF; shown as a host entity, with its audio device, its streams' peak meters, and Listen, which plays what it receives, or from macOS 14.2 what apps send through it</td></tr>
 <tr><th>Not here yet</th><td>Entities running on the local host on Windows, and on macOS beside the Mac's own</td></tr>
 </tbody></table>
@@ -61,7 +62,7 @@
 <table class="spec"><tbody>
 <tr><th>Control</th><td>IEEE 1722.1-2021 ATDECC: discovery (ADP), the entity model (AECP AEM) and connections (ACMP)</td></tr>
 <tr><th>Milan</th><td>Milan 1.3: its connection management, GET_MILAN_INFO and the Milan view of stream state</td></tr>
-<tr><th>Streams</th><td>IEEE 1722 AVTP: AAF and AM824 audio, CRF media clock streams, and MAAP for stream addresses</td></tr>
+<tr><th>Streams</th><td>IEEE 1722 AVTP: AAF and AM824 audio, CVF video (H.264 and MJPEG), CRF media clock streams, and MAAP for stream addresses</td></tr>
 <tr><th>Reservations</th><td>IEEE 802.1Q MRP, MSRP and MVRP</td></tr>
 <tr><th>Time</th><td>IEEE 802.1AS gPTP, through gptpd, and each entity's gPTP path and grandmaster</td></tr>
 <tr><th>AVB Lite</th><td>The <a href="https://github.com/avbcommunity/profiles/blob/main/avb_lite.md">AVB Lite</a> community profile: falling back over switches that are not AVB bridges, CVU SRP declarations, its PTP profile, status and alarms</td></tr>
@@ -75,7 +76,8 @@
 <tr><th>Discovery</th><td>Every entity on the interface, with its entity model read and kept for next time, its logo and its vendor's read through Address Access, and offline entities shown as such; entities that send no notifications read again in turn; controllers that do not advertise, from the commands they send</td></tr>
 <tr><th>Entities</th><td>A list with the columns picked, from product, firmware and Milan version to media clock, grandmaster, AVB Lite and logos, each entity's clock source changed in place; filtered to this computer's entities, without controllers, or to this computer's clock domain</td></tr>
 <tr><th>Connections</th><td>A matrix of talker outputs and listener inputs for audio and media clock streams, with each connection's state and whether the formats meet; connections by group or one by one, and a menu of the formats both ends take where the input must change first; talkers and listeners in different clock domains kept from connecting; filters for what cannot connect, entities running AVB Lite and wireless entities</td></tr>
-<tr><th>Network</th><td>A map of bridges and devices in their clock domains, from each entity's gPTP path, those running AVB Lite behind the switch in front of them, with the clock tree or the traffic of audio or CRF streams on each link drawn on it</td></tr>
+<tr><th>Network</th><td>A map of bridges and devices in their clock domains, from each entity's gPTP path, those running AVB Lite behind the switch in front of them, with the clock tree or the traffic of audio, video or CRF streams on each link drawn on it</td></tr>
+<tr><th>Video</th><td>Video streams on a map of their own, their formats named, such as MJPEG 1920×1080 progressive; on Linux, a stream's pictures previewed at the bottom of the inspector, triib reserving and receiving the stream itself, decoded by FFmpeg, which the .deb and .rpm carry with only its H.264 and MJPEG decoders and the Arch package takes from the system</td></tr>
 <tr><th>Changes</th><td>Names and groups, configurations, stream formats, sampling rates, clock sources, outputs' maximum transit times, channel maps, controls such as gain and mute, and identifying</td></tr>
 <tr><th>Firmware</th><td>Updated over ATDECC on entities that take it, a coprocessor's too, from the inspector, <code>triib-cli firmware</code> or an AI agent; triib checks the file before it goes and shows an entity that goes back to its old firmware</td></tr>
 <tr><th>Device log</th><td>The log a device keeps, such as an ESP32 board's console, followed in a panel, with each boot and restart marked, and its crash dump saved or erased, from the inspector, <code>triib-cli log</code> and <code>triib-cli crash</code> or an AI agent</td></tr>
@@ -141,6 +143,8 @@
 <tr><th>Interface</th><td><a href="https://iced.rs">iced</a>, with <a href="https://github.com/scrambletools/scramble-ui">scramble-ui</a>, the look it shares with <a href="https://prev.run">prev</a></td></tr>
 <tr><th>Translations</th><td>Fluent</td></tr>
 <tr><th>AI agents</th><td>An MCP server through rmcp, relaying to the running triib over a private local socket (a named pipe on Windows)</td></tr>
+<tr><th>Updates</th><td>Release manifests signed with Ed25519 and checked through ring; downloads over HTTPS through ureq and rustls, trusting the system's certificates</td></tr>
+<tr><th>Video</th><td>FFmpeg through ffmpeg-next, on Linux</td></tr>
 <tr><th>Libraries</th><td><code>atdecc</code> (IEEE 1722.1 with Milan), <code>avb-mrp</code> (MRP, MSRP and MVRP) and <code>avb-net</code> (raw Ethernet, interfaces and hardware timestamps): no I/O of their own outside <code>avb-net</code>'s platform support, and no std needed, for microcontrollers</td></tr>
 </tbody></table>
 

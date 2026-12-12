@@ -71,6 +71,14 @@
   "page": "index.html",
   "text": "Bridges and devices in their clock domains, from each entity's gPTP path, every stream's traffic on each link as its own wire, and the clock tree from the grandmaster, with each device in sync or not. A failed reservation shows in red where it stops."
  },
+ "5ed3c7564b28": {
+  "page": "index.html",
+  "text": "Video streams"
+ },
+ "59ec022b1729": {
+  "page": "index.html",
+  "text": "Video streams, such as a camera's H.264 and MJPEG, get a map of their own, with their formats named. On Linux, Preview in the inspector shows a stream's pictures, which triib receives itself."
+ },
  "b45973b30e73": {
   "page": "index.html",
   "text": "A list of every entity"
@@ -86,6 +94,14 @@
  "efc3bbfb7be2": {
   "page": "index.html",
   "text": "Rename entities, pick their configurations, change stream formats, sampling rates, clock sources and max transit times, map channels to streams, set controls such as gain and mute, and make a device identify itself."
+ },
+ "85b034f4d85f": {
+  "page": "index.html",
+  "text": "Firmware updates"
+ },
+ "81a4aefc44f7": {
+  "page": "index.html",
+  "text": "Update a device's firmware over ATDECC, and its coprocessor's where it has one, from the inspector, <code>triib-cli</code> or an AI agent. triib checks that the file suits the device before it goes, shows how far the update has got, and tells you if the device goes back to the firmware it had."
  },
  "e709e76ff542": {
   "page": "index.html",
@@ -111,6 +127,14 @@
   "page": "index.html",
   "text": "Every ATDECC frame sent and heard, decoded in plain words, with the ones that break the rules marked and the reason given."
  },
+ "29448c6cc3d4": {
+  "page": "index.html",
+  "text": "A device's own log"
+ },
+ "79f38b8482e3": {
+  "page": "index.html",
+  "text": "Follow the log a device keeps, such as an ESP32 board's console without its cable, with each boot and restart marked, and save or erase its crash dump."
+ },
  "4a57b74c7b1b": {
   "page": "index.html",
   "text": "AVB Lite"
@@ -131,9 +155,9 @@
   "page": "index.html",
   "text": "Host entities"
  },
- "5baeb7902a22": {
+ "820fae21a519": {
   "page": "index.html",
-  "text": "On Linux, on an interface with a PTP hardware clock, with nothing to set up, triib runs Milan entities with any number of streams each way: AAF or AM824 audio at 48, 96 or 192 kHz, each stream with its own virtual audio device or one of the computer's and a peak meter in the inspector, and CRF media clock streams, any input the entity's clock source."
+  "text": "On Linux, on an interface with a PTP hardware clock, with nothing to set up, triib runs Milan entities with any number of streams each way: AAF or AM824 audio at 48, 96 or 192 kHz, each stream with its own virtual audio device or one of the computer's and a peak meter in the inspector, and CRF media clock streams, any input the entity's clock source. They run from login whether triib is open or not, beside a default entity any app plays into and records from, and other devices' streams on the network get audio devices of their own."
  },
  "924e1dc5ea71": {
   "page": "index.html",
@@ -166,6 +190,14 @@
  "7ac541abf466": {
   "page": "index.html",
   "text": "Light or dark, in the accent color of your system or its Omarchy theme, or one you pick, and in 38 languages, right to left among them. On a Mac, the menu bar has triib's menus."
+ },
+ "c76d18079a07": {
+  "page": "index.html",
+  "text": "Updates"
+ },
+ "82d78962e459": {
+  "page": "index.html",
+  "text": "Check for Updates in Settings finds a newer release, and Update and Restart installs it and starts triib again, once triib has verified the release's signature. The Windows installer and zip, the Mac package and the Debian and RPM packages update this way, and an Arch package or a Homebrew install gets the command that updates it."
  },
  "2387d8edc47d": {
   "page": "index.html",
@@ -563,9 +595,9 @@
   "page": "guide.html",
   "text": "<strong>Entity:</strong> its name and group, which you can rename, its product and firmware, its logo and its vendor's where it has them, its configuration, picked by name where it has several, its media clock with the clock source and sampling rate to change, its AVB Lite and AVB Wireless state, its identity and roles. <em>Identify</em> makes the device show itself, as by a blinking light."
  },
- "d578970588ae": {
+ "7072f801383d": {
   "page": "guide.html",
-  "text": "<strong>Streams:</strong> its streams, outputs then inputs, each this computer carries with a peak meter, and the picked one's details: its name, its format, which you can change, its state, stream ID, destination and VLAN, an output's maximum transit time, which you can pick, and its listeners where its talker keeps them, each with a button that disconnects it; then how the streams' channels map to the entity's audio."
+  "text": "<strong>Streams:</strong> its streams, outputs then inputs, each this computer carries with a peak meter, and the picked one's details: its name, its format, which you can change, its state, stream ID, destination and VLAN, an output's maximum transit time, which you can pick, and its listeners where its talker keeps them, each with a button that disconnects it; then how the streams' channels map to the entity's audio. On Linux, a video stream's <em>Preview</em> shows its pictures at the bottom of the inspector, with how many have come and how many frames were lost or late, until <em>Stop</em>: triib reserves the stream and receives it itself."
  },
  "3198f45d9c98": {
   "page": "guide.html",
@@ -578,10 +610,6 @@
  "ad14e487e9fd": {
   "page": "guide.html",
   "text": "<strong>Descriptors:</strong> the entity model itself, descriptor by descriptor."
- },
- "85b034f4d85f": {
-  "page": "guide.html",
-  "text": "Firmware updates"
  },
  "f675801151ba": {
   "page": "guide.html",
@@ -642,6 +670,10 @@
  "b279c95db0cf": {
   "page": "guide.html",
   "text": "<strong>CRF:</strong> the media clock streams, the same way."
+ },
+ "2511e9ef3499": {
+  "page": "guide.html",
+  "text": "<strong>Video:</strong> video streams, such as a camera's, the same way."
  },
  "1efeac149e89": {
   "page": "guide.html",
@@ -731,9 +763,9 @@
   "page": "guide.html",
   "text": "Settings"
  },
- "6827a26450fd": {
+ "fb92a6e61045": {
   "page": "guide.html",
-  "text": "Settings has the language, any of 38 or the system's, and the appearance: light, dark or the system's, the colors, and whether triib animates. triib takes its colors from the system's accent color, or from the Omarchy theme, unless you pick one. Settings also has outside control: whether AI agents may control triib, and the agents you have allowed, which <em>Forget</em> clears; and storage: the folder presets are kept in and, where host entities can run, the file they are listed in."
+  "text": "Settings has the language, any of 38 or the system's, and the appearance: light, dark or the system's, the colors, and whether triib animates. triib takes its colors from the system's accent color, or from the Omarchy theme, unless you pick one. Settings also has outside control: whether AI agents may control triib, and the agents you have allowed, which <em>Forget</em> clears; and storage: the folder presets are kept in. Under <em>Updates</em>, <em>Check for Updates</em> asks GitHub for the latest release, sending nothing about you or your computer, and <em>Update and Restart</em> installs it and starts triib again, once triib has verified the release's signature. An Arch package or a Homebrew install gets the command that updates it instead, with a button that copies it, and the tarball is updated by hand."
  },
  "2b51b10f6585": {
   "page": "guide.html",
@@ -995,6 +1027,10 @@
   "page": "specs.html",
   "text": "Material Design 3, light or dark, in the accent color of the system or its Omarchy theme, or one picked; on a Mac, a menu bar with triib's menus"
  },
+ "a6178dfe935c": {
+  "page": "specs.html",
+  "text": "Check for Updates in Settings reads the latest release's manifest from GitHub and verifies its Ed25519 signature; Update and Restart downloads the file for this install, checks its SHA-256, installs it, asking for an administrator's password where installing needs one, and starts triib again. The MSI and zip on Windows, the .pkg on macOS and the .deb and .rpm on Linux update this way, the .deb and .rpm also restarting this computer's entities; an Arch package or a Homebrew install gets the command that updates it, and the tarball is updated by hand"
+ },
  "23c687921e9b": {
   "page": "specs.html",
   "text": "Read and controlled through Apple's AudioVideoBridging framework, as macOS never hands it what a program writes to BPF; shown as a host entity, with its audio device, its streams' peak meters, and Listen, which plays what it receives, or from macOS 14.2 what apps send through it"
@@ -1031,9 +1067,9 @@
   "page": "specs.html",
   "text": "Streams"
  },
- "2b605f1b8402": {
+ "8695d96ec9f8": {
   "page": "specs.html",
-  "text": "IEEE 1722 AVTP: AAF and AM824 audio, CRF media clock streams, and MAAP for stream addresses"
+  "text": "IEEE 1722 AVTP: AAF and AM824 audio, CVF video (H.264 and MJPEG), CRF media clock streams, and MAAP for stream addresses"
  },
  "fe5c54bbae46": {
   "page": "specs.html",
@@ -1091,9 +1127,17 @@
   "page": "specs.html",
   "text": "A matrix of talker outputs and listener inputs for audio and media clock streams, with each connection's state and whether the formats meet; connections by group or one by one, and a menu of the formats both ends take where the input must change first; talkers and listeners in different clock domains kept from connecting; filters for what cannot connect, entities running AVB Lite and wireless entities"
  },
- "f1a4bb08036a": {
+ "e0952b67a865": {
   "page": "specs.html",
-  "text": "A map of bridges and devices in their clock domains, from each entity's gPTP path, those running AVB Lite behind the switch in front of them, with the clock tree or the traffic of audio or CRF streams on each link drawn on it"
+  "text": "A map of bridges and devices in their clock domains, from each entity's gPTP path, those running AVB Lite behind the switch in front of them, with the clock tree or the traffic of audio, video or CRF streams on each link drawn on it"
+ },
+ "bc17c1f0179a": {
+  "page": "specs.html",
+  "text": "Video"
+ },
+ "a6fa0aaf9e99": {
+  "page": "specs.html",
+  "text": "Video streams on a map of their own, their formats named, such as MJPEG 1920×1080 progressive; on Linux, a stream's pictures previewed at the bottom of the inspector, triib reserving and receiving the stream itself, decoded by FFmpeg, which the .deb and .rpm carry with only its H.264 and MJPEG decoders and the Arch package takes from the system"
  },
  "8aa57de6dce6": {
   "page": "specs.html",
@@ -1402,6 +1446,14 @@
  "b018ec6ef566": {
   "page": "specs.html",
   "text": "An MCP server through rmcp, relaying to the running triib over a private local socket (a named pipe on Windows)"
+ },
+ "55f08958cd2f": {
+  "page": "specs.html",
+  "text": "Release manifests signed with Ed25519 and checked through ring; downloads over HTTPS through ureq and rustls, trusting the system's certificates"
+ },
+ "308ae1c4bed4": {
+  "page": "specs.html",
+  "text": "FFmpeg through ffmpeg-next, on Linux"
  },
  "27c968e6692b": {
   "page": "specs.html",
