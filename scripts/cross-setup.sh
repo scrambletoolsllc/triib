@@ -41,7 +41,15 @@ deb [arch=$debarch] http://ports.ubuntu.com/ubuntu-ports $codename-security main
 SOURCES
 sudo dpkg --add-architecture "$debarch"
 sudo apt-get update
-sudo apt-get install -y --no-install-recommends \
+# Runtime libraries both architectures install need one version, and ports can lag behind the main archive.
+base=$(apt-cache depends "libgcc-s1:$debarch" | sed -n 's/.*Depends: \(gcc-[0-9]*-base\).*/\1/p')
+pins=
+for package in $base libgcc-s1 libstdc++6; do
+  version=$(apt-cache policy "$package:$debarch" | sed -n 's/^  Candidate: //p')
+  [ -n "$version" ] && [ "$version" != "(none)" ] &&
+    pins="$pins $package=$version $package:$debarch=$version"
+done
+sudo apt-get install -y --allow-downgrades --no-install-recommends $pins \
   pkg-config desktop-file-utils file patchelf qemu-user-static \
   gcc-$triple libc6-dev-$debarch-cross libasound2-dev:$debarch \
   libpipewire-0.3-dev:$debarch libclang-dev
