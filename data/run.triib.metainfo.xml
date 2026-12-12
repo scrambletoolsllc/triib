@@ -67,6 +67,11 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="1.6.0" date="2026-12-12">
+      <description>
+        <p>triib checks GitHub for a newer release when you click Check for Updates in Settings, and installs it when you click Update and Restart: the Windows MSI and zip, the macOS package and the Debian and RPM packages update in place, once triib finds the release signed with its own key. On Linux, a video stream's Preview button shows its pictures in the inspector. The Linux packages carry avb-endpointd 0.5.0, whose daemons leave out the entities on this computer's own network cards, and the Streams tab no longer keeps triib busy redrawing its meters and menus.</p>
+      </description>
+    </release>
     <release version="1.5.7" date="2026-12-08">
       <description>
         <p>triib draws video streams on a Video map of their own and names their formats, and its edits of a host entity's file keep the call settings plaa saves there. The Linux packages carry avb-endpointd 0.4.1, which plaa's calls need, and gptpd 0.2.4, and the arm64 .deb installs on Raspberry Pi OS, as on a Raspberry Pi 5, where a window larger than 2048 pixels no longer closes triib.</p>

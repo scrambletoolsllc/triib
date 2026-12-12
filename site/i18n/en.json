@@ -323,9 +323,9 @@
   "page": "index.html",
   "text": "Privacy"
  },
- "92ff4c2062be": {
+ "ad949c64d30a": {
   "page": "index.html",
-  "text": "This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. triib never goes online: it sends and receives AVB frames only on the local network interface you pick, as an AVB controller does, and the only web page it opens is Npcap's, on Windows, when you click its link. triib has no accounts and sends no telemetry. This website sets no cookies and loads nothing from other sites."
+  "text": "This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. triib sends and receives AVB frames only on the local network interface you pick, as an AVB controller does. It goes online only when you ask it to in Settings: Check for Updates asks GitHub for the latest release, with nothing about you or your computer in the request, and Update and Restart downloads that release from GitHub. The only web pages it opens are Npcap's, on Windows, when you click its link, and a release's notes on GitHub, when you click Release Notes. triib has no accounts and sends no telemetry. This website sets no cookies and loads nothing from other sites."
  },
  "4694aa253436": {
   "page": "index.html",
@@ -1447,9 +1447,9 @@
   "page": "specs.html",
   "text": "<a1>MIT</a1> or <a2>Apache 2.0</a2>, at your option"
  },
- "5299b83db4fe": {
+ "5e9dc95d9b6d": {
   "page": "specs.html",
-  "text": "Only AVB frames, on the local interface you pick; triib never goes online"
+  "text": "Only AVB frames, on the local interface you pick. triib goes online only when you click Check for Updates or Update and Restart in Settings, and then only to GitHub"
  },
  "20ee773d6aa4": {
   "page": "specs.html",

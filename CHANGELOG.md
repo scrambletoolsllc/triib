@@ -3,7 +3,13 @@
 All notable changes to triib. Versions follow
 [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
+## [1.6.0] - 2026-12-12
+
+triib can update itself: Check for Updates in Settings finds a newer
+release on GitHub, and Update and Restart installs it once triib has
+verified the release's signature. On Linux, a video stream's pictures
+show in the inspector. The Linux packages carry avb-endpointd 0.5.0,
+and the Streams tab no longer keeps triib busy redrawing.
 
 ### Added
 
