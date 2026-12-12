@@ -252,12 +252,15 @@ def languages():
         if not ftl.is_file():
             continue
         values = dict(
-            re.findall(r"^(language-name|settings-language) = (.*)$", ftl.read_text(), re.M)
+            re.findall(
+                r"^(language-name|settings-language|common-close) = (.*)$", ftl.read_text(), re.M
+            )
         )
         found[folder.name] = values
     english = found["en"]
     for values in found.values():
         values.setdefault("settings-language", english["settings-language"])
+        values.setdefault("common-close", english["common-close"])
     # The site's English is the app's US English, named plainly.
     found["en"]["language-name"] = "English"
     return found
@@ -332,6 +335,31 @@ def language_menu(page, current, names):
         " if (!menu.contains(event.target)) menu.open = false; });"
         ' document.addEventListener("keydown", function (event) {'
         ' if (event.key === "Escape") menu.open = false; }); })();</script>'
+    )
+
+
+def viewer(close):
+    """The dialog a screenshot opens in at its own size, which a click or Escape closes."""
+    label = html.escape(close, quote=True)
+    return (
+        '<dialog class="viewer"><div class="viewer-frame"></div>'
+        f'<button type="button" class="viewer-close" aria-label="{label}">'
+        '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'
+        '<path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 '
+        '12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button></dialog>'
+        "<script>(function () { var viewer = document.currentScript.previousElementSibling;"
+        ' var frame = viewer.querySelector(".viewer-frame");'
+        ' document.querySelectorAll("a.shot-link").forEach(function (link) {'
+        ' link.addEventListener("click", function (event) {'
+        " if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;"
+        " event.preventDefault();"
+        ' var shot = link.querySelector("img"), picture = document.createElement("img");'
+        ' picture.src = link.href; picture.alt = shot.alt;'
+        ' picture.setAttribute("width", shot.getAttribute("width"));'
+        ' picture.setAttribute("height", shot.getAttribute("height"));'
+        " frame.replaceChildren(picture); viewer.showModal(); }); });"
+        ' viewer.addEventListener("click", function () { viewer.close(); });'
+        ' viewer.addEventListener("close", function () { frame.replaceChildren(); }); })();</script>'
     )
 
 
@@ -505,6 +533,11 @@ def build_page(page, language, names, source_texts):
     out = source
     for start, end, replacement in sorted(replacements, reverse=True):
         out = out[:start] + replacement + out[end:]
+
+    out = re.sub(
+        r'(<img class="shot[^"]*" src="([^"]+)"[^>]*>)', r'<a class="shot-link" href="\2">\1</a>', out
+    )
+    out = out.replace("</body>", viewer(names[language]["common-close"]) + "\n</body>", 1)
 
     direction = ' dir="rtl"' if language in RIGHT_TO_LEFT else ""
     out = out.replace('<html lang="en">', f'<html lang="{language}"{direction}>', 1)

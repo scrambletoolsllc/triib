@@ -214,6 +214,30 @@ html:not([lang="en"]) .lede-rest { width: auto; min-width: 0; margin-inline-star
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
 .gallery.three { grid-template-columns: repeat(3, 1fr); }
 .shot.plain { border-radius: 8px; }
+.shot-link { display: block; border-radius: 16px; cursor: zoom-in; }
+.shot-link:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+
+/* A screenshot opened at its own size, over the page, scrolling where it is larger than the window. */
+.viewer {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent;
+  overflow: auto; overscroll-behavior: contain; cursor: zoom-out; direction: ltr;
+}
+.viewer::backdrop { background: rgb(0 0 0 / 0.85); }
+.viewer-frame { display: flex; box-sizing: border-box; width: max-content; min-width: 100%; min-height: 100%; padding: 24px; }
+.viewer-frame img { display: block; margin: auto; max-width: none; height: auto; border-radius: 12px; }
+.viewer-close {
+  position: fixed; top: 16px; right: 16px; display: grid; place-items: center;
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgb(0 0 0 / 0.6); color: #ffffff; cursor: pointer;
+}
+.viewer-close:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+[dir="rtl"] .viewer-close { right: auto; left: 16px; }
+html:has(.viewer[open]) { overflow: hidden; }
+@media (max-width: 640px) {
+  .viewer-frame { width: auto; padding: 8px; }
+  .viewer-frame img { max-width: 100%; }
+}
 .section-lede { max-width: 720px; margin: 0 auto; text-align: center; color: var(--on-surface-variant); }
 figure { margin: 0; }
 figure.wide { margin-top: 24px; }
