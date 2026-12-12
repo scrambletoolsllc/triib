@@ -159,7 +159,13 @@ A release with the updater can only update to a later one. Anyone on
    `gh workflow run site.yml --ref main`. A row whose files the release
    lacks is left out. A release number is `{v}` in the translations, so
    they need nothing new; changed sentences do (see
-   `scripts/site-i18n.py check`).
+   `scripts/site-i18n.py check`). Then check that triib.run shows the new
+   version, as `curl -s "https://triib.run/?x=$(date +%s)" | grep -c X.Y.Z`
+   does past the cache. If the version-bump commit changed `site/`, its
+   push already deployed the site under the same commit, and GitHub Pages
+   can keep serving that copy though the release's deploy reports success
+   (actions/deploy-pages#383). Run `gh workflow run site.yml --ref main`
+   again, which replaces it.
 5. AUR: in a clone of `ssh://aur@aur.archlinux.org/triib.git`, replace
    `PKGBUILD` with the one from the release and copy
    `packaging/arch/triib/triib.install`, run
